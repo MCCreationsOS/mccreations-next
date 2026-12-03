@@ -1,56 +1,97 @@
 /**
- * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * Spoiler blocks, in the editor and in published descriptions and comments. Matches the Community
+ * section's McSpoiler: a sunken well with diagonal stripes and an eye icon while closed.
  *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- *
- *
+ * The label is the author's text; if they leave it empty it falls back to --spoiler-label, which the
+ * locale layout sets to the translated "Spoiler: click to reveal".
  */
 
- .Collapsible__container {
-    background: var(--card);
-    border: 1px solid black;
-    margin-bottom: 8px;
-  }
-  
-  .Collapsible__title {
-    cursor: pointer;
-    padding: 5px 5px 5px 20px;
-    position: relative;
-    font-weight: bold;
-    list-style: none;
-    outline: none;
-  }
-  
-  .Collapsible__title::marker,
-  .Collapsible__title::-webkit-details-marker {
-    display: none;
-  }
-  
-  .Collapsible__title:before {
-    border-style: solid;
-    border-color: transparent;
-    border-width: 4px 6px 4px 6px;
-    border-left-color: gray;
-    display: block;
-    content: '';
-    position: absolute;
-    left: 7px;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-  
-  .Collapsible__container[open] > .Collapsible__title:before {
-    border-color: transparent;
-    border-width: 6px 4px 0 4px;
-    border-top-color: gray;
-  }
-  
-  .Collapsible__content {
-    padding: 0 5px 5px 20px;
-  }
-  
-  .Collapsible__collapsed .Collapsible__content {
-    display: none;
-    user-select: none;
-  }
+.Collapsible__container {
+  display: block;
+  margin: 8px 0;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--color-gray-950, #030712);
+}
+
+.Collapsible__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  list-style: none;
+  outline: none;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 8px, transparent 8px 16px);
+  transition: color 150ms;
+}
+
+.Collapsible__title:hover {
+  color: white;
+}
+
+.Collapsible__title:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.Collapsible__title::marker,
+.Collapsible__title::-webkit-details-marker {
+  display: none;
+}
+
+/* lucide EyeOff while closed, Eye while open */
+.Collapsible__title::before {
+  content: '';
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49'/%3E%3Cpath d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/%3E%3Cpath d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143'/%3E%3Cpath d='m2 2 20 20'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.Collapsible__container[open] > .Collapsible__title {
+  background: none;
+  border-bottom: 2px solid var(--color-gray-950, #030712);
+}
+
+.Collapsible__container[open] > .Collapsible__title::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+.Collapsible__title > * {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+}
+
+/* Empty label: show the default text, laid over the empty line so the caret still sits at its start */
+.Collapsible__title > p:empty,
+.Collapsible__title > p:has(> br:only-child) {
+  position: relative;
+  min-height: 1.25rem;
+}
+
+.Collapsible__title > p:empty::before,
+.Collapsible__title > p:has(> br:only-child)::before {
+  content: var(--spoiler-label, "Spoiler: click to reveal");
+  position: absolute;
+  inset: 0 auto auto 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* In the editor the label is text to edit; only the eye icon opens and closes the spoiler */
+[contenteditable="true"] .Collapsible__title > * {
+  cursor: text;
+}
+
+[contenteditable="true"] .Collapsible__title > p:has(> br:only-child)::before {
+  opacity: 0.6;
+}
+
+.Collapsible__content {
+  padding: 8px 12px;
+}

@@ -61,6 +61,9 @@ export default async function RootLayout(props: { params: Promise<{ locale: stri
   } = props;
 
   const messages = await getMessages({ locale: locale })
+  const t = await getTranslations({ locale: locale })
+  // Default label for rich text spoilers whose author left the label empty (see Spoiler.css)
+  const spoilerLabel = { '--spoiler-label': JSON.stringify(t('Components.Creations.Page.Community.spoiler_reveal')) } as React.CSSProperties
 
   setRequestLocale(locale)
   return (
@@ -73,7 +76,7 @@ export default async function RootLayout(props: { params: Promise<{ locale: stri
         <link rel="preconnect" href="https://fonts.gstatic.com"></link>
         <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Oxygen:wght@300;400;700&family=Paytone+One&display=swap" rel="stylesheet"></link>
       </head>
-      <body id="view">
+      <body id="view" style={spoilerLabel}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Menu />
           <Suspense fallback={<Loading />}>

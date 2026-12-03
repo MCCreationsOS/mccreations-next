@@ -3,6 +3,7 @@
 @import './styles/mapPage.css';
 @import './styles/popupPage.css';
 @import './styles/editor.css';
+@import '../components/RichText/SpoilerPlugin/Spoiler.css';
 /* @import './styles/grids.css'; */
 @import "tailwindcss";
 @import "tw-animate-css";

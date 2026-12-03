@@ -6,7 +6,6 @@
  *
  */
 
-import './Spoiler.css';
 
 import {
   $findMatchingParent,
@@ -256,15 +255,16 @@ export const SpoilerExtension = defineExtension({
         INSERT_COLLAPSIBLE_COMMAND,
         () => {
           editor.update(() => {
-            const title = $createCollapsibleTitleNode();
-            const paragraph = $createParagraphNode();
+            // The label starts empty (showing the default "click to reveal" text), so put the cursor
+            // in the hidden content; the author can click the label to change it.
+            const content = $createParagraphNode();
             $insertNodeToNearestRoot(
               $createCollapsibleContainerNode(true).append(
-                title.append(paragraph),
-                $createCollapsibleContentNode().append($createParagraphNode()),
+                $createCollapsibleTitleNode().append($createParagraphNode()),
+                $createCollapsibleContentNode().append(content),
               ),
             );
-            paragraph.select();
+            content.select();
           });
           return true;
         },

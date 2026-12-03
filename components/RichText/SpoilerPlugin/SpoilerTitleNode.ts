@@ -48,8 +48,14 @@ import {
     createDOM(config: EditorConfig, editor: LexicalEditor): HTMLElement {
       const dom = document.createElement('summary');
       dom.classList.add('Collapsible__title');
-      if (IS_CHROME) {
-        dom.addEventListener('click', () => {
+      dom.addEventListener('click', (event) => {
+        // Clicking the label edits it. Only the eye icon (the summary's own ::before) or the padding
+        // around the label opens and closes the spoiler, so the author can click in to change the text.
+        if (event.target !== dom) {
+          event.preventDefault();
+          return;
+        }
+        if (IS_CHROME) {
           editor.update(() => {
             const collapsibleContainer = this.getLatest().getParentOrThrow();
             invariant(
@@ -58,8 +64,8 @@ import {
             );
             collapsibleContainer.toggleOpen();
           });
-        });
-      }
+        }
+      });
       return dom;
     }
   
@@ -103,8 +109,10 @@ import {
           $isCollapsibleTitleNode(node),
           'node is not a CollapsibleTitleNode',
         );
+        // A cleared label keeps an empty line, which shows the default "click to reveal" text.
+        // Backspace at the start of the label still removes the spoiler (see collapseAtStart).
         if (node.isEmpty()) {
-          node.remove();
+          node.append($createParagraphNode());
         }
       };
     }
