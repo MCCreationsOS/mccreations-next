@@ -255,7 +255,7 @@ function Thread({ comment: c, handles, onChanged }: { comment: IComment, handles
                     {(c.kind && c.kind !== "chat" || (c.rating ?? 0) > 0) && (
                         <div className="flex items-center gap-1 flex-wrap mt-1">
                             <KindChip kind={c.kind} />
-                            {(c.rating ?? 0) > 0 && <Chip><BlueStars value={c.rating!} size={12} /></Chip>}
+                            {(c.rating ?? 0) > 0 && <Chip><BlueStars value={c.rating! * 5} size={12} /></Chip>}
                         </div>
                     )}
                     <div className="mt-2">
@@ -459,7 +459,7 @@ function RatingPicker({ value, onChange }: { value: number, onChange: (v: number
     return (
         <div className="flex items-center gap-0.5 px-2" role="radiogroup" aria-label={t('add_rating')}>
             {[1, 2, 3, 4, 5].map((i) => (
-                <button key={i} type="button" role="radio" aria-checked={value === i} aria-label={`${i}/5`} onClick={() => onChange(value === i ? 0 : i)} className="cursor-pointer">
+                <button key={i} type="button" role="radio" aria-checked={value === i} aria-label={`${i}/5`} onClick={() => onChange(value === i ? 0 : i/5)} className="cursor-pointer">
                     <Star className={cn("w-4 h-4", i <= value ? "fill-primary text-primary" : "text-white/30")} />
                 </button>
             ))}
