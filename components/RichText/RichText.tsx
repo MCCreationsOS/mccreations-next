@@ -1,28 +1,21 @@
-import { $getRoot, $getSelection, $insertNodes, EditorState, LexicalEditor } from 'lexical';
-import {$generateHtmlFromNodes, $generateNodesFromDOM} from '@lexical/html';
+import { $getRoot, $insertNodes, CLEAR_EDITOR_COMMAND, defineExtension, EditorState, LexicalEditor } from 'lexical';
+import { $generateHtmlFromNodes, $generateNodesFromDOM } from '@lexical/html';
+import { ClearEditorExtension } from '@lexical/extension';
+import { HistoryExtension } from '@lexical/history';
+import { ListExtension } from '@lexical/list';
+import { RichTextExtension } from '@lexical/rich-text';
 
-import { LexicalComposer } from '@lexical/react/LexicalComposer';
-import { RichTextPlugin } from '@lexical/react/LexicalRichTextPlugin';
+import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionComposer';
 import { ContentEditable } from '@lexical/react/LexicalContentEditable';
-import { HistoryPlugin } from '@lexical/react/LexicalHistoryPlugin';
 import { OnChangePlugin } from '@lexical/react/LexicalOnChangePlugin';
-import { ListPlugin } from '@lexical/react/LexicalListPlugin';
-import {ListItemNode, ListNode} from '@lexical/list';
-import LexicalErrorBoundary from '@lexical/react/LexicalErrorBoundary';
-import ToolbarPlugin from './ToolBar';
-import LexicalAutoLinkPlugin from './AutoLinkPlugin';
-import { AutoLinkNode, LinkNode } from '@lexical/link';
-import LinkPlugin from './LinkPlugin';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
-import { ImageNode } from './nodes/ImageNode';
-import ImagesPlugin from './ImagePlugin';
-import {useTranslations} from 'next-intl';
-import SpoilerPlugin from './SpoilerPlugin';
-import { CollapsibleContainerNode } from './SpoilerPlugin/SpoilerContainerNode';
-import { CollapsibleContentNode } from './SpoilerPlugin/SpoilerContentNode';
-import { CollapsibleTitleNode } from './SpoilerPlugin/SpoilerTitleNode';
+import ToolbarPlugin from './ToolBar';
+import { AutoLinkWithMatchersExtension } from './AutoLinkPlugin';
+import { ValidatedLinkExtension } from './LinkPlugin';
+import { ImagesExtension } from './ImagePlugin';
+import { SpoilerExtension } from './SpoilerPlugin';
+import { useTranslations } from 'next-intl';
 import { useEffect, useImperativeHandle, useRef, type JSX } from 'react';
-import {HeadingNode} from '@lexical/rich-text'
 
 export interface EnabledTools {
   undo?: boolean;
@@ -77,16 +70,28 @@ const theme = {
         },
 }
 
-// Catch any errors that occur during Lexical updates and log them
-// or throw them as needed. If you don't throw them, Lexical will
-// try to recover gracefully without losing user data.
-function onError(error: any) {
-    console.error(error);
-}
-
-function ErrorBoundary({children, onError}: {children: React.ReactNode, onError: (error: Error) => void}) {
-  return children
-}
+/**
+ * Everything the editor can do. Each extension brings the nodes it needs, so there's no separate
+ * node list to keep in sync. Defined once at module scope: the composer builds a fresh editor from
+ * it for every RichText on the page.
+ */
+const EditorExtension = defineExtension({
+    name: 'mccreations/RichText',
+    namespace: 'MyEditor',
+    theme,
+    // Log errors during Lexical updates instead of throwing, so Lexical can recover without losing user data
+    onError: (error) => console.error(error),
+    dependencies: [
+        RichTextExtension,
+        HistoryExtension,
+        ListExtension,
+        ValidatedLinkExtension,
+        AutoLinkWithMatchersExtension,
+        ClearEditorExtension,
+        ImagesExtension,
+        SpoilerExtension,
+    ],
+});
 
 /**
  * Plugin that provides reset functionality
@@ -96,9 +101,7 @@ function ResetPlugin({ resetRef }: { resetRef: React.RefObject<{ reset: () => vo
     
     useImperativeHandle(resetRef, () => ({
         reset: () => {
-            editor.update(() => {
-                $getRoot().clear();
-            });
+            editor.dispatchCommand(CLEAR_EDITOR_COMMAND, undefined);
         }
     }));
     
@@ -153,13 +156,6 @@ export default function RichText({ sendOnChange, initialValue, className, resetR
     placeholder?: string
 }) {
 
-    const initialConfig = {
-        namespace: 'MyEditor',
-        theme,
-        onError,
-        nodes: [AutoLinkNode, LinkNode, ListItemNode, ListNode, ImageNode, CollapsibleContainerNode, CollapsibleTitleNode, CollapsibleContentNode, HeadingNode],
-        editable: true
-    };
     const t = useTranslations()
 
 
@@ -170,27 +166,24 @@ export default function RichText({ sendOnChange, initialValue, className, resetR
         })
     }
 
+    const placeholderText = placeholder ?? t('Components.RichText.placeholder')
+
     return (
-        <LexicalComposer initialConfig={initialConfig}>
+        <LexicalExtensionComposer extension={EditorExtension} contentEditable={null}>
             <div className={`border-1 border-white/15 ${className}`}>
                 <ToolbarPlugin enabledTools={enabledTools} />
                 <div className={`border-t-1 border-white/15 relative ${className}`}>
-                    <RichTextPlugin
-                        contentEditable={<ContentEditable id={id} className={`min-h-[200px] px-3 py-1 ${className}`} />}
-                        placeholder={<div className="editor-placeholder">{placeholder ?? t('Components.RichText.placeholder')}</div>}
-                        ErrorBoundary={ErrorBoundary}
+                    <ContentEditable
+                        id={id}
+                        className={`min-h-[200px] px-3 py-1 ${className}`}
+                        aria-placeholder={placeholderText}
+                        placeholder={<div className="editor-placeholder">{placeholderText}</div>}
                     />
                 </div>
             </div>
-            <HistoryPlugin />
-            <LexicalAutoLinkPlugin />
-            <LinkPlugin />
             <LoadHTMLPlugin html={initialValue || ""} />
             {resetRef && <ResetPlugin resetRef={resetRef} />}
             <OnChangePlugin onChange={onChange} ignoreSelectionChange={true}/>
-            <ImagesPlugin />  
-            <ListPlugin />
-            <SpoilerPlugin />
-        </LexicalComposer>
+        </LexicalExtensionComposer>
     );
 }

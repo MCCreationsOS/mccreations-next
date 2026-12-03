@@ -172,7 +172,7 @@ function ErrorBoundary({children, onError}: {children: React.ReactNode, onError:
     );
   
     const $onEnter = useCallback(
-      (event: KeyboardEvent) => {
+      (event: KeyboardEvent | null) => {
         const latestSelection = $getSelection();
         const buttonElem = buttonRef.current;
         if (
@@ -183,14 +183,14 @@ function ErrorBoundary({children, onError}: {children: React.ReactNode, onError:
           if (showCaption) {
             // Move focus into nested editor
             $setSelection(null);
-            event.preventDefault();
+            event?.preventDefault();
             caption.focus();
             return true;
           } else if (
             buttonElem !== null &&
             buttonElem !== document.activeElement
           ) {
-            event.preventDefault();
+            event?.preventDefault();
             buttonElem.focus();
             return true;
           }

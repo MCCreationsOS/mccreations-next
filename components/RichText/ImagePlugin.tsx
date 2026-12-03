@@ -1,4 +1,3 @@
-import {useLexicalComposerContext} from '@lexical/react/LexicalComposerContext';
 import {$wrapNodeInElement, mergeRegister} from '@lexical/utils';
 import {
   $createParagraphNode,
@@ -12,6 +11,7 @@ import {
   COMMAND_PRIORITY_HIGH,
   COMMAND_PRIORITY_LOW,
   createCommand,
+  defineExtension,
   DRAGOVER_COMMAND,
   DRAGSTART_COMMAND,
   DROP_COMMAND,
@@ -165,19 +165,14 @@ export function InsertImageDialog({
   );
 }
 
-export default function ImagesPlugin({
-  captionsEnabled,
-}: {
-  captionsEnabled?: boolean;
-}): JSX.Element | null {
-  const [editor] = useLexicalComposerContext();
-
-  useEffect(() => {
-    if (!editor.hasNodes([ImageNode])) {
-      throw new Error('ImagesPlugin: ImageNode not registered on editor');
-    }
-
-    return mergeRegister(
+/**
+ * Inserting, dragging and dropping images. Brings its own ImageNode, so the editor doesn't need to list it.
+ */
+export const ImagesExtension = defineExtension({
+  name: 'mccreations/Images',
+  nodes: () => [ImageNode],
+  register: (editor) =>
+    mergeRegister(
       editor.registerCommand<InsertImagePayload>(
         INSERT_IMAGE_COMMAND,
         (payload) => {
@@ -212,11 +207,8 @@ export default function ImagesPlugin({
         },
         COMMAND_PRIORITY_HIGH,
       ),
-    );
-  }, [captionsEnabled, editor]);
-
-  return null;
-}
+    ),
+});
 
 function $onDragStart(event: DragEvent): boolean {
   const TRANSPARENT_IMAGE =

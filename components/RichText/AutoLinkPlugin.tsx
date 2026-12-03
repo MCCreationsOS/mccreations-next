@@ -1,10 +1,5 @@
-import {
-    AutoLinkPlugin,
-    createLinkMatcherWithRegExp,
-  } from '@lexical/react/LexicalAutoLinkPlugin';
-import * as React from 'react';
-
-import type { JSX } from "react";
+import { AutoLinkExtension, createLinkMatcherWithRegExp } from '@lexical/link';
+import { configExtension } from 'lexical';
 
 const URL_REGEX =
   /((https?:\/\/(www\.)?)|(www\.))[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_+.~#?&//=]*)/;
@@ -22,9 +17,6 @@ const MATCHERS = [
 ];
 
 /**
- * AutoLinkPlugin 'stolen' from Lexical. This plugin automatically makes pasted links into link objects recognized by the editor
- * @returns 
+ * Automatically turns typed or pasted URLs and email addresses into links
  */
-export default function LexicalAutoLinkPlugin(): JSX.Element {
-  return <AutoLinkPlugin matchers={MATCHERS} />;
-}
+export const AutoLinkWithMatchersExtension = configExtension(AutoLinkExtension, { matchers: MATCHERS });

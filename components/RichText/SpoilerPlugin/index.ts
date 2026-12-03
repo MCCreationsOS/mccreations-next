@@ -8,7 +8,6 @@
 
 import './Spoiler.css';
 
-import {useLexicalComposerContext} from '@lexical/react/LexicalComposerContext';
 import {
   $findMatchingParent,
   $insertNodeToNearestRoot,
@@ -20,6 +19,7 @@ import {
   $isRangeSelection,
   COMMAND_PRIORITY_LOW,
   createCommand,
+  defineExtension,
   DELETE_CHARACTER_COMMAND,
   ElementNode,
   INSERT_PARAGRAPH_COMMAND,
@@ -30,7 +30,6 @@ import {
   LexicalNode,
   NodeKey,
 } from 'lexical';
-import {useEffect} from 'react';
 
 import {
   $createCollapsibleContainerNode,
@@ -51,22 +50,14 @@ import {
 export const INSERT_COLLAPSIBLE_COMMAND = createCommand<void>();
 export const TOGGLE_COLLAPSIBLE_COMMAND = createCommand<NodeKey>();
 
-export default function CollapsiblePlugin(): null {
-  const [editor] = useLexicalComposerContext();
-
-  useEffect(() => {
-    if (
-      !editor.hasNodes([
-        CollapsibleContainerNode,
-        CollapsibleTitleNode,
-        CollapsibleContentNode,
-      ])
-    ) {
-      throw new Error(
-        'CollapsiblePlugin: CollapsibleContainerNode, CollapsibleTitleNode, or CollapsibleContentNode not registered on editor',
-      );
-    }
-
+/**
+ * Collapsible spoiler blocks (a title the reader clicks to reveal the content underneath).
+ * Brings its own container, title and content nodes.
+ */
+export const SpoilerExtension = defineExtension({
+  name: 'mccreations/Spoiler',
+  nodes: () => [CollapsibleContainerNode, CollapsibleTitleNode, CollapsibleContentNode],
+  register: (editor) => {
     const $onEscapeUp = () => {
       const selection = $getSelection();
       if (
@@ -80,12 +71,12 @@ export default function CollapsiblePlugin(): null {
         );
 
         if ($isCollapsibleContainerNode(container)) {
-          const parent = container.getParent<ElementNode>();
+          const parent = container.getParent();
           if (
             parent !== null &&
-            parent.getFirstChild<LexicalNode>() === container &&
+            parent.getFirstChild() === container &&
             selection.anchor.key ===
-              container.getFirstDescendant<LexicalNode>()?.getKey()
+              container.getFirstDescendant()?.getKey()
           ) {
             container.insertBefore($createParagraphNode());
           }
@@ -104,13 +95,13 @@ export default function CollapsiblePlugin(): null {
         );
 
         if ($isCollapsibleContainerNode(container)) {
-          const parent = container.getParent<ElementNode>();
+          const parent = container.getParent();
           if (
             parent !== null &&
-            parent.getLastChild<LexicalNode>() === container
+            parent.getLastChild() === container
           ) {
-            const titleParagraph = container.getFirstDescendant<LexicalNode>();
-            const contentParagraph = container.getLastDescendant<LexicalNode>();
+            const titleParagraph = container.getFirstDescendant();
+            const contentParagraph = container.getLastDescendant();
 
             if (
               (contentParagraph !== null &&
@@ -135,9 +126,9 @@ export default function CollapsiblePlugin(): null {
       // "Container > Title + Content" it'll unwrap nodes and convert it back
       // to regular content.
       editor.registerNodeTransform(CollapsibleContentNode, (node) => {
-        const parent = node.getParent<ElementNode>();
+        const parent = node.getParent();
         if (!$isCollapsibleContainerNode(parent)) {
-          const children = node.getChildren<LexicalNode>();
+          const children = node.getChildren();
           for (const child of children) {
             node.insertBefore(child);
           }
@@ -146,17 +137,17 @@ export default function CollapsiblePlugin(): null {
       }),
 
       editor.registerNodeTransform(CollapsibleTitleNode, (node) => {
-        const parent = node.getParent<ElementNode>();
+        const parent = node.getParent();
         if (!$isCollapsibleContainerNode(parent)) {
           node.replace(
-            $createParagraphNode().append(...node.getChildren<LexicalNode>()),
+            $createParagraphNode().append(...node.getChildren()),
           );
           return;
         }
       }),
 
       editor.registerNodeTransform(CollapsibleContainerNode, (node) => {
-        const children = node.getChildren<LexicalNode>();
+        const children = node.getChildren();
         if (
           children.length !== 2 ||
           !$isCollapsibleTitleNode(children[0]) ||
@@ -191,7 +182,7 @@ export default function CollapsiblePlugin(): null {
             return false;
           }
 
-          const container = topLevelElement.getPreviousSibling<LexicalNode>();
+          const container = topLevelElement.getPreviousSibling();
           if (!$isCollapsibleContainerNode(container) || container.getOpen()) {
             return false;
           }
@@ -246,7 +237,7 @@ export default function CollapsiblePlugin(): null {
             );
 
             if ($isCollapsibleTitleNode(titleNode)) {
-              const container = titleNode.getParent<ElementNode>();
+              const container = titleNode.getParent();
               if (container && $isCollapsibleContainerNode(container)) {
                 if (!container.getOpen()) {
                   container.toggleOpen();
@@ -280,7 +271,5 @@ export default function CollapsiblePlugin(): null {
         COMMAND_PRIORITY_LOW,
       ),
     );
-  }, [editor]);
-
-  return null;
-}
+  },
+});
