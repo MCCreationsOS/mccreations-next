@@ -168,8 +168,15 @@ export interface IComment {
     content_type: CollectionNames | "wall",
     replies?: IComment[],
     likes?: number,
-    rating?: number
+    rating?: number,
+    /** What kind of post this is. Older comments have none and count as "chat" */
+    kind?: CommentKind,
+    /** Hide the comment body behind a click (puzzle answers, secrets) */
+    spoiler?: boolean
 }
+
+export const COMMENT_KINDS = ["chat", "moment", "help", "bug", "idea"] as const
+export type CommentKind = typeof COMMENT_KINDS[number]
 
 /**
  * Represents the file object returned by the database

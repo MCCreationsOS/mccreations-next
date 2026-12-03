@@ -57,6 +57,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { $isLinkNode, TOGGLE_LINK_COMMAND } from "@lexical/link";
 import { InsertLinkDialog } from "./LinkPlugin";
+import { EnabledTools } from "./RichText";
 
 const LowPriority = 1;
 
@@ -82,7 +83,7 @@ export function getSelectedNode(
   }
 }
 
-export default function ToolbarPlugin() {
+export default function ToolbarPlugin({ enabledTools }: { enabledTools?: EnabledTools }) {
     const [editor] = useLexicalComposerContext();
     const [activeEditor, setActiveEditor] = useState(editor);
     const toolbarRef = useRef(null);
@@ -238,7 +239,7 @@ export default function ToolbarPlugin() {
 
     return (
         <div className="flex flex-row gap-2 overflow-x-auto" ref={toolbarRef}>
-            <button
+            {enabledTools?.undo !== false && <button
                 disabled={!canUndo}
                 onClick={() => {
                     editor.dispatchCommand(UNDO_COMMAND, undefined);
@@ -249,7 +250,8 @@ export default function ToolbarPlugin() {
             >
                 <Undo className="w-4 h-4" />
             </button>
-            <button
+            }
+            {enabledTools?.redo !== false && <button
                 disabled={!canRedo}
                 onClick={() => {
                     editor.dispatchCommand(REDO_COMMAND, undefined);
@@ -260,8 +262,9 @@ export default function ToolbarPlugin() {
             >
                 <Redo className="w-4 h-4" />
             </button>
-            <Divider />
-            <button
+            }
+            {enabledTools?.undo !== false && enabledTools?.redo !== false && <Divider />}
+            {enabledTools?.bold !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold");
                 }}
@@ -273,7 +276,8 @@ export default function ToolbarPlugin() {
             >
                 <Bold className="w-4 h-4" />
             </button>
-            <button
+            }
+            {enabledTools?.italic !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic");
                 }}
@@ -286,7 +290,8 @@ export default function ToolbarPlugin() {
             >
                 <Italic className="w-4 h-4" />
             </button>
-            <button
+            }
+        {enabledTools?.underline !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline");
                 }}
@@ -299,7 +304,8 @@ export default function ToolbarPlugin() {
             >
                 <Underline className="w-4 h-4" />
             </button>
-            <button
+            }
+            {enabledTools?.strikethrough !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(
                         FORMAT_TEXT_COMMAND,
@@ -315,7 +321,8 @@ export default function ToolbarPlugin() {
             >
                 <Strikethrough className="w-4 h-4" />
             </button>
-            <button
+            }
+            {enabledTools?.list !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(
                         INSERT_UNORDERED_LIST_COMMAND,
@@ -328,8 +335,9 @@ export default function ToolbarPlugin() {
             >
                 <List className="w-4 h-4" />
             </button>
-            <Divider />
-            <DropdownMenu>
+            }
+            {enabledTools?.bold !== false && enabledTools?.italic !== false && enabledTools?.underline !== false && enabledTools?.strikethrough !== false && enabledTools?.list !== false && <Divider />}
+            {enabledTools?.style !== false && <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button className={"p-2 m-0 hover:bg-white/10"} type="button" aria-label={t("Components.RichText.Toolbar.paragraph")}>
                   <Pilcrow className="w-4 h-4" />
@@ -344,7 +352,8 @@ export default function ToolbarPlugin() {
                 </div>
               </DropdownMenuContent>
             </DropdownMenu>
-            <DropdownMenu>
+            }
+            {enabledTools?.color !== false && <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button className={"p-2 m-0 hover:bg-white/10"} type="button" aria-label={t("Components.RichText.Toolbar.font_color")}>
                   <Baseline className="w-4 h-4" />
@@ -359,7 +368,8 @@ export default function ToolbarPlugin() {
                 </div>
               </DropdownMenuContent>
             </DropdownMenu>
-            <DropdownMenu>
+            }
+            {enabledTools?.fill !== false && <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button className={"p-2 m-0 hover:bg-white/10"} type="button" aria-label={t("Components.RichText.Toolbar.background_color")}>
                   <PaintBucket className="w-4 h-4" />
@@ -374,8 +384,9 @@ export default function ToolbarPlugin() {
                 </div>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Divider />
-            <button
+            }
+            {enabledTools?.style !== false && enabledTools?.color !== false && enabledTools?.fill !== false && <Divider />}
+            {enabledTools?.align !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "left");
                 }}
@@ -385,7 +396,8 @@ export default function ToolbarPlugin() {
                 >
                 <AlignLeft className="w-4 h-4" />
             </button>
-            <button
+            }
+            {enabledTools?.align !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "center");
                 }}
@@ -395,7 +407,8 @@ export default function ToolbarPlugin() {
                 >
                 <AlignCenter className="w-4 h-4" />
             </button>
-            <button
+            }
+            {enabledTools?.align !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "right");
                 }}
@@ -405,7 +418,8 @@ export default function ToolbarPlugin() {
                 >
                 <AlignRight className="w-4 h-4" />
             </button>
-            <button
+            }
+            {enabledTools?.align !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "justify");
                 }}
@@ -415,7 +429,8 @@ export default function ToolbarPlugin() {
                 >
                 <AlignJustify className="w-4 h-4" />
             </button>
-            <Dialog open={linkEditDialogOpen} onOpenChange={setLinkEditDialogOpen}>
+            }
+            {enabledTools?.link !== false && <Dialog open={linkEditDialogOpen} onOpenChange={setLinkEditDialogOpen}>
                 <DialogTrigger asChild>
                     <button className="p-2 m-0 hover:bg-white/10" type="button" aria-label={t("Components.RichText.Toolbar.link")} onClick={() => {
                         if(isLink) {
@@ -432,7 +447,8 @@ export default function ToolbarPlugin() {
                     <InsertLinkDialog activeEditor={editor} setLinkEditDialogOpen={setLinkEditDialogOpen}/>
                 </DialogContent>
             </Dialog>
-            <Dialog>
+            }
+            {enabledTools?.image !== false && <Dialog>
               <DialogTrigger asChild>
                 <button className="p-2 m-0 hover:bg-white/10" type="button" aria-label={t("Components.RichText.Toolbar.image")}>
                   <Image className="w-4 h-4" />
@@ -445,7 +461,8 @@ export default function ToolbarPlugin() {
                 <InsertImageDialog activeEditor={editor} />
               </DialogContent>
             </Dialog>
-            <button
+            }
+            {enabledTools?.spoiler !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(
                         INSERT_COLLAPSIBLE_COMMAND,
@@ -457,7 +474,8 @@ export default function ToolbarPlugin() {
                 type="button"
             >
                 <FoldVertical className="w-4 h-4" />
-            </button>{" "}
+            </button>
+            }
         </div>
     );
 }

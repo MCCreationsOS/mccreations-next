@@ -776,6 +776,61 @@
                     "expand": "Show more",
                     "collapse": "Show less"
                 },
+                "Community": {
+                    "title": "Community",
+                    "latest": "Latest comment <hl>{time}</hl> by <hl>{username}</hl>",
+                    "threads": "{count, plural, =0 {No threads yet} =1 {1 thread} other {# threads}}",
+                    "people": "{count, plural, =1 {1 person in the conversation} other {# people in the conversation}}",
+                    "Tabs": {
+                        "discussion": "Discussion",
+                        "moments": "Moments",
+                        "help": "Help & hints",
+                        "feedback": "Bugs & ideas"
+                    },
+                    "Kinds": {
+                        "chat": "Chat",
+                        "moment": "Moment",
+                        "help": "Help",
+                        "bug": "Bug",
+                        "idea": "Idea"
+                    },
+                    "Prompts": {
+                        "chat": "Write a comment...",
+                        "moment": "Share a moment you loved. Add a screenshot with the image button!",
+                        "help": "Say where you're stuck.",
+                        "bug": "Say what went wrong and where.",
+                        "idea": "What would you love to see?"
+                    },
+                    "Intros": {
+                        "moments": "Screenshots and favourite moments from players.",
+                        "help": "Stuck? Ask here.",
+                        "feedback": "Bugs and wishes for the creator."
+                    },
+                    "Empty": {
+                        "discussion": "No comments yet. Be the first to say something!",
+                        "moments": "No moments yet. Share a screenshot of your favourite part!",
+                        "help": "No questions yet. Don't be afraid to ask!",
+                        "feedback": "No bugs or ideas yet."
+                    },
+                    "kind_picker_label": "What kind of post?",
+                    "spoiler": "Spoiler",
+                    "spoiler_toggle": "Hide behind a spoiler",
+                    "spoiler_reveal": "Spoiler: click to reveal",
+                    "answer_reveal": "Answer hidden: click to reveal",
+                    "moment_spoiler": "Spoiler moment",
+                    "moment_spoiler_reveal": "Spoiler moment: click to reveal",
+                    "add_rating": "Add a rating",
+                    "post": "Post",
+                    "cancel": "Cancel",
+                    "like": "Like",
+                    "options": "Comment options",
+                    "creator": "Creator",
+                    "guest": "guest",
+                    "latest_moments": "Latest moments",
+                    "load_more": "Load more",
+                    "join": "Join the conversation",
+                    "start": "Start the conversation"
+                },
                 "CreationOptions": {
                     "button": "Options",
                     "translate": "Translate",

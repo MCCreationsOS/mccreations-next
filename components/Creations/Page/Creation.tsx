@@ -12,7 +12,8 @@ import Rating, { submitRating } from "@/components/Creations/Page/Rating";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import RecommendedCreations from "./RecommendedCreations";
-import Comments from "./Comments";
+import Community from "./Community/Community";
+import CommunityTeaser from "./Community/CommunityTeaser";
 import { toast } from "sonner";
 import { useState } from "react";
 import DownloadButton from "@/components/ui/client_buttons/DownloadButton";
@@ -205,12 +206,11 @@ export default function Creation({ creation, collectionName }: { creation: ICont
                             </div>
                         </div>
 
-                        {/* Comments Section moved to Sidebar */}
-                        <div className="mt-2">
-                            <Comments creation={creation} collection={collectionName} />
-                        </div>
+                        {/* Keeps the conversation visible above the fold; the full section is below */}
+                        <CommunityTeaser creation={creation} collection={collectionName} />
                     </div>
                 </div>
+                <Community creation={creation} collection={collectionName} />
                 <div>
                     {creation.tags && creation.tags.length > 0 && <RecommendedCreations creation={creation} />}
                 </div>

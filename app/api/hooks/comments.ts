@@ -1,7 +1,7 @@
 import useSWR from "swr"
 import useSWRInfinite from "swr/infinite"
 import { fetchComment, fetchComments } from "../community"
-import { CollectionNames, IComment, SortOptions } from "../types"
+import { CollectionNames, CommentKind, IComment, SortOptions } from "../types"
 
 const PAGE_SIZE = 20
 
@@ -22,17 +22,25 @@ export const useComment = (id: string) => {
 
 type CommentPage = { documents?: IComment[], totalCount?: number } | undefined
 
-export const useComments = (slug: string, contentType: CollectionNames, sort: SortOptions) => {
+/**
+ * @param kinds Only return comments of these kinds. Comments saved before kinds existed count as "chat".
+ */
+export const useComments = (slug: string, contentType: CollectionNames, sort: SortOptions, kinds?: CommentKind[]) => {
+    const kindKey = kinds?.join(",") ?? ""
     const { data, error, isLoading, isValidating, size, setSize, mutate } = useSWRInfinite<CommentPage>(
-        (index) => ['comments', slug, contentType, sort, index],
-        ([, slug, contentType, sort, index]) => fetchComments(slug as string, { contentType: contentType as string, sort: sort as SortOptions, limit: PAGE_SIZE, page: index as number })
+        (index) => ['comments', slug, contentType, sort, kindKey, index],
+        ([, slug, contentType, sort, kindKey, index]) => fetchComments(slug as string, { contentType: contentType as string, sort: sort as SortOptions, limit: PAGE_SIZE, page: index as number, kinds: kindKey ? (kindKey as string).split(",") as CommentKind[] : undefined })
     )
 
     const seen = new Set<string | undefined>()
-    const comments = data?.flatMap((page) => page?.documents ?? []).filter((c) => !seen.has(c._id) && !!seen.add(c._id))
-    const totalCount = data?.[0]?.totalCount ?? 0
+    const all = data?.flatMap((page) => page?.documents ?? []).filter((c) => !seen.has(c._id) && !!seen.add(c._id))
+    // An API without the kind filter returns every comment, so filter here too and count what's loaded
+    const matches = (c: IComment) => !kinds || kinds.includes(c.kind ?? "chat")
+    const serverFiltered = !kinds || (all ?? []).every(matches)
+    const comments = all?.filter(matches)
+    const totalCount = serverFiltered ? (data?.[0]?.totalCount ?? 0) : (comments?.length ?? 0)
     const lastPage = data?.[data.length - 1]
-    const hasMore = !!lastPage && (lastPage.documents?.length ?? 0) === PAGE_SIZE && (comments?.length ?? 0) < totalCount
+    const hasMore = !!lastPage && (lastPage.documents?.length ?? 0) === PAGE_SIZE && (serverFiltered ? (comments?.length ?? 0) < totalCount : true)
 
     return {
         comments,

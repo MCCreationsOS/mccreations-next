@@ -1,4 +1,4 @@
-import { CollectionNames, ContentTypes, IComment, IContentDoc, Leaderboard, QueryOptions, SortOptions } from "@/app/api/types";
+import { CollectionNames, CommentKind, ContentTypes, IComment, IContentDoc, Leaderboard, QueryOptions, SortOptions } from "@/app/api/types";
 import { convertToCollection, formatQueryOptions } from "./content";
 
 /**
@@ -34,7 +34,7 @@ export async function postRating(rating: number, map: IContentDoc) {
  * @param comment The actual comment
  * @param account The UID of the poster of the comment
  */
-export async function postComment(slug: string, content_type: string, username: string, comment: string, handle?: string, rating?: number, jwt?: string): Promise<IComment | undefined> {
+export async function postComment(slug: string, content_type: string, username: string, comment: string, handle?: string, rating?: number, jwt?: string, extras?: { kind?: CommentKind, spoiler?: boolean }): Promise<IComment | undefined> {
     try {
         const response = await fetch(`${process.env.DATA_URL}/comment`, {
             method: "POST",
@@ -52,7 +52,9 @@ export async function postComment(slug: string, content_type: string, username: 
                 date: Date.now(),
                 replies: [],
                 likes: 0,
-                rating: rating
+                rating: rating,
+                kind: extras?.kind,
+                spoiler: extras?.spoiler
             }),
             cache: 'no-store'
         })
@@ -68,7 +70,7 @@ export async function postComment(slug: string, content_type: string, username: 
     return undefined;
 }
 
-export async function postReply(comment_id: string, username: string, reply: string, handle: string, jwt?: string): Promise<IComment | undefined> {
+export async function postReply(comment_id: string, username: string, reply: string, handle: string, jwt?: string, spoiler?: boolean): Promise<IComment | undefined> {
     try {
         const response = await fetch(`${process.env.DATA_URL}/comment/${encodeURIComponent(comment_id)}/reply`, {
             method: "POST",
@@ -82,7 +84,8 @@ export async function postReply(comment_id: string, username: string, reply: str
                 comment: reply,
                 handle: handle,
                 date: Date.now(),
-                likes: 0
+                likes: 0,
+                spoiler: spoiler
             }),
             cache: 'no-store'
         })
@@ -115,10 +118,11 @@ export async function likeComment(comment_id: string, jwt: string = "") {
     return false
 }
 
-export async function fetchComments(slug?: string, options?: { page?: number, contentType?: string, limit?: number, sort?: SortOptions }) {
+export async function fetchComments(slug?: string, options?: { page?: number, contentType?: string, limit?: number, sort?: SortOptions, kinds?: CommentKind[] }) {
     try {
         const params = new URLSearchParams()
         if (slug) params.set("slug", slug)
+        if (options?.kinds?.length) params.set("kind", options.kinds.join(","))
         if (options?.contentType) params.set("content_type", options.contentType)
         if (options?.limit) params.set("limit", String(options.limit))
         if (options?.sort) params.set("sort", options.sort)

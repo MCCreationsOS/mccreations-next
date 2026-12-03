@@ -24,6 +24,23 @@ import { CollapsibleTitleNode } from './SpoilerPlugin/SpoilerTitleNode';
 import { useEffect, useImperativeHandle, useRef, type JSX } from 'react';
 import {HeadingNode} from '@lexical/rich-text'
 
+export interface EnabledTools {
+  undo?: boolean;
+  redo?: boolean;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  strikethrough?: boolean;
+  list?: boolean;
+  style?: boolean;
+  color?: boolean;
+  fill?: boolean;
+  align?: boolean;
+  link?: boolean;
+  image?: boolean;
+  spoiler?: boolean;
+}
+
 const theme = {
         code: 'font-mono',
         heading: {
@@ -126,12 +143,14 @@ function LoadHTMLPlugin({ html }: { html: string }): JSX.Element {
  * @param resetRef A ref that can be used to reset the editor content
  * @returns 
  */
-export default function RichText({ sendOnChange, initialValue, className, resetRef, id }: { 
+export default function RichText({ sendOnChange, initialValue, className, resetRef, id, enabledTools, placeholder }: { 
     sendOnChange: (state: string) => void, 
     initialValue?: string, 
     className?: string,
     resetRef?: React.RefObject<{ reset: () => void } | null>,
-    id?: string
+    id?: string,
+    enabledTools?: EnabledTools,
+    placeholder?: string
 }) {
 
     const initialConfig = {
@@ -154,11 +173,11 @@ export default function RichText({ sendOnChange, initialValue, className, resetR
     return (
         <LexicalComposer initialConfig={initialConfig}>
             <div className={`border-1 border-white/15 ${className}`}>
-                <ToolbarPlugin />
+                <ToolbarPlugin enabledTools={enabledTools} />
                 <div className={`border-t-1 border-white/15 relative ${className}`}>
                     <RichTextPlugin
                         contentEditable={<ContentEditable id={id} className={`min-h-[200px] px-3 py-1 ${className}`} />}
-                        placeholder={<div className="editor-placeholder">{t('Components.RichText.placeholder')}</div>}
+                        placeholder={<div className="editor-placeholder">{placeholder ?? t('Components.RichText.placeholder')}</div>}
                         ErrorBoundary={ErrorBoundary}
                     />
                 </div>
