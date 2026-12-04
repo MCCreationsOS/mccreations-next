@@ -58,6 +58,7 @@ import { $isLinkNode, TOGGLE_LINK_COMMAND } from "@lexical/link";
 import { InsertLinkDialog } from "./LinkPlugin";
 import { EnabledTools } from "./RichText";
 import { InsertGifButton } from "./GifPlugin";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
 const LowPriority = 1;
 
@@ -345,10 +346,10 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <div className="border-2 border-white/15 p-1">
-                  <DropdownMenuItem onSelect={() => formatParagraph(editor)}>{t('Components.RichText.paragraph')}</DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => formatHeading(editor, "", "h1")}>{t('Components.RichText.heading', {level: 1})}</DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => formatHeading(editor, "", "h2")}>{t('Components.RichText.heading', {level: 2})}</DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => formatHeading(editor, "", "h3")}>{t('Components.RichText.heading', {level: 3})}</DropdownMenuItem>
+                  <DropdownMenuItem className="cursor-pointer" onSelect={() => formatParagraph(editor)}>{t('Components.RichText.paragraph')}</DropdownMenuItem>
+                  <DropdownMenuItem className="cursor-pointer" onSelect={() => formatHeading(editor, "", "h1")}>{t('Components.RichText.heading', {level: 1})}</DropdownMenuItem>
+                  <DropdownMenuItem className="cursor-pointer" onSelect={() => formatHeading(editor, "", "h2")}>{t('Components.RichText.heading', {level: 2})}</DropdownMenuItem>
+                  <DropdownMenuItem className="cursor-pointer" onSelect={() => formatHeading(editor, "", "h3")}>{t('Components.RichText.heading', {level: 3})}</DropdownMenuItem>
                 </div>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -386,49 +387,19 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
             </DropdownMenu>
             }
             {enabledTools?.style !== false && enabledTools?.color !== false && enabledTools?.fill !== false && <Divider />}
-            {enabledTools?.align !== false && <button
-                onClick={() => {
-                    editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "left");
-                }}
-                className="p-2 m-0 hover:bg-white/10"
-                aria-label={t("Components.RichText.Toolbar.left_align")}
-                type="button"
-                >
-                <AlignLeft className="w-4 h-4" />
-            </button>
-            }
-            {enabledTools?.align !== false && <button
-                onClick={() => {
-                    editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "center");
-                }}
-                className="p-2 m-0 hover:bg-white/10"
-                aria-label={t("Components.RichText.Toolbar.center_align")}
-                type="button"
-                >
-                <AlignCenter className="w-4 h-4" />
-            </button>
-            }
-            {enabledTools?.align !== false && <button
-                onClick={() => {
-                    editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "right");
-                }}
-                className="p-2 m-0 hover:bg-white/10"
-                aria-label={t("Components.RichText.Toolbar.right_align")}
-                type="button"
-                >
-                <AlignRight className="w-4 h-4" />
-            </button>
-            }
-            {enabledTools?.align !== false && <button
-                onClick={() => {
-                    editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "justify");
-                }}
-                className="p-2 m-0 hover:bg-white/10"
-                aria-label={t("Components.RichText.Toolbar.justify_align")}
-                type="button"
-                >
-                <AlignJustify className="w-4 h-4" />
-            </button>
+            {enabledTools?.align !== false && <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="p-2 m-0 hover:bg-white/10" type="button" aria-label={t("Components.RichText.Toolbar.align")}>
+                  <AlignLeft className="w-4 h-4" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem className="cursor-pointer" onSelect={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "left")}>{t('Components.RichText.Toolbar.left_align')}</DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer" onSelect={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "center")}>{t('Components.RichText.Toolbar.center_align')}</DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer" onSelect={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "right")}>{t('Components.RichText.Toolbar.right_align')}</DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer" onSelect={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "justify")}>{t('Components.RichText.Toolbar.justify_align')}</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             }
             {enabledTools?.link !== false && <Dialog open={linkEditDialogOpen} onOpenChange={setLinkEditDialogOpen}>
                 <DialogTrigger asChild>
