@@ -1140,6 +1140,9 @@
                 "empty": "No GIFs found",
                 "error": "Couldn't load GIFs. Try again in a moment."
             },
+            "Emoji": {
+                "search": "Search emojis"
+            },
             "Toolbar": {
                 "align": "Align",
                 "undo": "Undo",
@@ -1159,7 +1162,8 @@
                 "right_align": "Right Align",
                 "justify_align": "Justify Align",
                 "spoiler": "Spoiler",
-                "gif": "GIF"
+                "gif": "GIF",
+                "emoji": "Emoji"
             },
             "Image": {
                 "url": "Image URL",

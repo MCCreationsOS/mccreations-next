@@ -181,7 +181,7 @@ code {
   box-shadow: 2px 2px 0 0 rgba(178,178,178,0.5)inset;
   mix-blend-mode: hard-light;
 }
-/* KLIPY GIFs must carry the KLIPY watermark wherever they're shown (editor and saved comments) */
+
 .klipy-gif {
   position: relative;
 }
@@ -204,4 +204,38 @@ span.klipy-gif:has(> img:not([width])) {
   aspect-ratio: 389.2 / 133.2;
   background: url('/klipy_watermark.svg') no-repeat center / contain;
   pointer-events: none;
+}
+
+img.mc-emoji {
+  display: inline-block;
+  width: 1.375em;
+  height: 1.375em;
+  max-width: none;
+  margin: 0 0.05em;
+  border: 0;
+  object-fit: contain;
+  vertical-align: -0.3em;
+}
+
+/* Styles for the emoji picker */
+.mc-emoji-picker {
+  --epr-bg-color: var(--popover);
+  --epr-category-label-bg-color: var(--popover);
+  --epr-category-label-text-color: var(--muted-foreground);
+  --epr-text-color: var(--foreground);
+  --epr-highlight-color: var(--primary);
+  --epr-hover-bg-color: rgb(255 255 255 / 0.1);
+  --epr-focus-bg-color: rgb(255 255 255 / 0.15);
+  --epr-category-icon-active-color: var(--primary);
+  --epr-picker-border-color: transparent;
+  --epr-picker-border-radius: 0;
+  --epr-search-input-bg-color: rgb(0 0 0 / 0.3);
+  --epr-search-input-bg-color-active: rgb(0 0 0 / 0.3);
+  --epr-search-border-color: var(--color-gray-950);
+  --epr-search-border-color-active: var(--primary);
+  --epr-search-input-border-radius: 0;
+  --epr-search-input-text-color: var(--foreground);
+  --epr-search-input-placeholder-color: var(--muted-foreground);
+  --epr-search-icon-color: var(--muted-foreground);
+  --epr-font-family: inherit;
 }

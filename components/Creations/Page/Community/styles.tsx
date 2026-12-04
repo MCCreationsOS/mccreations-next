@@ -1,9 +1,4 @@
 'use client'
-/**
- * Styled building blocks for the Community section, matching the site's blocky look:
- * bg-card panels with a dark 2px border (like Card.tsx / button-shadow), dark icon chips and
- * solid uppercase labels, blue stars like Rating.tsx.
- */
 import { useEffect, useState } from "react"
 import { Bug, EyeOff, HelpCircle, Lightbulb, MessageSquare, Sparkles, Star, ThumbsUp } from "lucide-react"
 import { useFormatter, useNow, useTranslations } from "next-intl"
@@ -12,11 +7,8 @@ import { likeComment } from "@/app/api/community"
 import { useCreator, useToken } from "@/app/api/hooks/users"
 import { CommentKind } from "@/app/api/types"
 
-/** Raised panel: light top-left edge, dark bottom-right edge */
 export const PANEL = "relative bg-card border-2 border-gray-950 shadow-[inset_2px_2px_0_0_rgba(255,255,255,0.08),inset_-2px_-2px_0_0_rgba(0,0,0,0.3)]"
-/** Sunken well, like an inventory slot: for replies, inputs and quotes */
 export const WELL = "bg-black/30 border-2 border-gray-950"
-/** Small raised block, used for reactions and tabs */
 export const BLOCK = "border-2 border-gray-950 bg-secondary"
 
 export const KIND_STYLE: Record<CommentKind, { icon: typeof Bug, color: string }> = {
@@ -27,7 +19,6 @@ export const KIND_STYLE: Record<CommentKind, { icon: typeof Bug, color: string }
     idea:   { icon: Lightbulb,     color: "text-emerald-300" },
 }
 
-/** Square avatar: the user's icon if they have an account, otherwise their initial on a colour */
 export function McAvatar({ name, handle, size = 40, creator }: { name: string, handle?: string, size?: number, creator?: boolean }) {
     const { creator: user } = useCreator(handle || undefined)
     const hue = [...(name || "?")].reduce((a, c) => a + c.charCodeAt(0), 0) % 360
@@ -41,12 +32,10 @@ export function McAvatar({ name, handle, size = 40, creator }: { name: string, h
     )
 }
 
-/** Dark chip with an icon, like the marketplace's content-type chips */
 export function Chip({ children, className, title }: { children: React.ReactNode, className?: string, title?: string }) {
     return <span title={title} className={cn("inline-flex items-center gap-1 bg-black/40 px-1.5 py-0.5 text-xs whitespace-nowrap", className)}>{children}</span>
 }
 
-/** Solid uppercase label, like the marketplace's sale tags */
 export function Label({ children, tone }: { children: React.ReactNode, tone: "blue" | "green" | "gold" | "grey" }) {
     const tones = {
         blue: "bg-primary text-white",

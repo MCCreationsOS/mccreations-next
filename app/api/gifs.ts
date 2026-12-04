@@ -1,15 +1,9 @@
 'use client'
-/**
- * KLIPY GIF API (https://docs.klipy.com/gifs-api).
- *
- * KLIPY's integration requirements say API requests and media loads must come from the user's browser,
- * not from our servers, so this runs client-side and the app key is public by design (it's passed
- * through `env` in next.config.js). Rate limits and content blocking are managed in the KLIPY Partner Panel.
- */
 
+// Usually this would be private, but KLIPY requires requests to be made from the user's browser
 const BASE = `https://api.klipy.com/api/v1/${process.env.KLIPY_API_KEY}/gifs`
 
-/** Results are filtered for a young audience; KLIPY accepts off, low, medium or high */
+// Well this is a Minecraft site after all
 const CONTENT_FILTER = 'high'
 
 type GifFile = { url: string, width: number, height: number, size: number }
@@ -32,10 +26,6 @@ type KlipyResponse = {
     data: { data: Gif[], current_page: number, per_page: number, has_next: boolean }
 }
 
-/**
- * A stable, anonymous id for this browser. KLIPY uses it to personalise results and recent GIFs;
- * it carries no personal data.
- */
 function customerId() {
     const KEY = 'klipy_customer_id'
     try {
@@ -50,15 +40,12 @@ function customerId() {
     }
 }
 
-/** "en-US" → "us", the country code KLIPY expects */
+// Transforms the locale to the format KLIPY expects
 function klipyLocale(locale: string) {
     return (locale.split('-')[1] ?? locale).toLowerCase()
 }
 
-/**
- * Trending GIFs when `query` is empty, otherwise search results. Results must be shown in the order
- * KLIPY returns them.
- */
+
 export async function fetchGifs(query: string, page: number, locale: string): Promise<GifPage> {
     const params = new URLSearchParams({
         page: String(page),
@@ -76,7 +63,6 @@ export async function fetchGifs(query: string, page: number, locale: string): Pr
     return { gifs: body.data?.data ?? [], hasNext: body.data?.has_next ?? false }
 }
 
-/** Tell KLIPY a GIF was used, which improves its ranking and the user's recents. Fire and forget. */
 export function registerGifShare(slug: string, query: string) {
     fetch(`${BASE}/share/${encodeURIComponent(slug)}`, {
         method: 'POST',
@@ -85,7 +71,6 @@ export function registerGifShare(slug: string, query: string) {
     }).catch(() => { /* analytics only */ })
 }
 
-/** True for media served by KLIPY, which must show the KLIPY watermark wherever it's displayed */
 export function isKlipyUrl(src: string) {
     try {
         const { hostname } = new URL(src)
@@ -97,10 +82,7 @@ export function isKlipyUrl(src: string) {
 
 const KLIPY_IMG = /<img\b[^>]*\bsrc="https?:\/\/(?:[\w-]+\.)*klipy\.com\/[^"]*"[^>]*>/gi
 
-/**
- * Wraps every KLIPY GIF in saved rich-text HTML in a `.klipy-gif` span, which overlays the KLIPY
- * watermark (see globals.css). Done when displaying rather than saving, so the stored HTML stays plain.
- */
+// Some trickery to watermark KLIPY GIFs
 export function watermarkKlipyGifs(html: string) {
     return html.replace(KLIPY_IMG, (img) => `<span class="klipy-gif">${img}</span>`)
 }

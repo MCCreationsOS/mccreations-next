@@ -1,9 +1,4 @@
 'use client'
-/**
- * Community section shown under a creation's description.
- * Raised tabs split general discussion, Moments (screenshots), Help & hints and Bugs & ideas.
- * Every post is a normal comment with an optional `kind`; older comments count as "chat".
- */
 import { useRef, useState } from "react"
 import { ChevronDown, EyeOff, MessageSquare, MoreHorizontalIcon, Star } from "lucide-react"
 import { useTranslations } from "next-intl"
@@ -42,7 +37,6 @@ export default function Community({ creation, collection }: { creation: IContent
     const [tab, setTab] = useState<Tab>("discussion")
     const [sort, setSort] = useState(SortOptions.Newest)
 
-    // One list per tab; SWR shares the discussion list with the sidebar teaser
     const lists: Record<Tab, CommentList> = {
         discussion: useComments(creation.slug, collection, sort),
         moments: useComments(creation.slug, collection, SortOptions.Newest, TAB_KINDS.moments),
@@ -95,7 +89,6 @@ export default function Community({ creation, collection }: { creation: IContent
                 </>}
             </p>
 
-            {/* Raised tabs that merge into the panel below, like page tabs on a wiki */}
             <div className="flex gap-1 mt-6 overflow-x-auto overflow-y-hidden px-1 -mb-[2px] relative z-10" role="tablist">
                 {tabs.map(({ id, count }) => {
                     const { icon: Icon, color } = KIND_STYLE[TAB_ICON[id]]
@@ -118,7 +111,6 @@ export default function Community({ creation, collection }: { creation: IContent
 
                 <div className={cn(tab === "discussion" && momentsWithImages.length > 0 && "grid lg:grid-cols-[1fr_260px] gap-6")}>
                     <div className={cn("flex flex-col gap-3 min-w-0", tab !== "discussion" && tab !== "moments" && "max-w-3xl")}>
-                        {/* Remount when the tab changes so the composer picks up that tab's default kind */}
                         <Composer key={tab} creation={creation} collection={collection} defaultKind={TAB_DEFAULT_KIND[tab]} allowRating={tab === "discussion"} onPosted={onPosted} />
 
                         {tab === "discussion" && (discussion.comments?.length ?? 0) > 1 && (
@@ -311,7 +303,6 @@ function Thread({ comment: c, handles, onChanged }: { comment: IComment, handles
     )
 }
 
-/** Comment HTML from the editor. The API sanitizes it before saving. */
 function CommentBody({ html, small }: { html: string, small?: boolean }) {
     return <div className={cn("leading-relaxed break-words [&_img]:mt-2 [&_img]:max-w-full [&_img]:h-auto [&_img:not([width])]:max-w-md [&_img:not([width])]:w-full [&_img]:border-2 [&_img]:border-gray-950 [&_a]:text-primary [&_a]:underline", small ? "text-sm" : "text-[15px]")}
         dangerouslySetInnerHTML={{ __html: watermarkKlipyGifs(html) }} />
@@ -360,7 +351,7 @@ function Composer({ creation, collection, defaultKind, allowRating, onPosted }: 
         setSending(false)
         if (!created) { toast.error(tc('post_error')); return }
         toast.success(tc('posted'))
-        // Older APIs don't echo the new fields back, so fill them in from what was sent
+        // Quick fix for outdated API responses
         onPosted({ ...created, kind: created.kind ?? kind, spoiler: created.spoiler ?? spoiler })
         if (rating > 0) await submitRating(rating, creation)
         resetRef.current?.reset()
@@ -405,7 +396,7 @@ function ReplyComposer({ comment, onPosted, onCancel }: { comment: IComment, onP
     const t = useTranslations('Components.Creations.Page.Community')
     const tc = useTranslations('Components.Creations.Page.Comments')
     const { user, token, username, validate, nameField } = useAuthorFields()
-    // Answers to help threads start hidden so nobody gets spoiled by accident
+    // Default replies to help comments to spoilers, otherwise not
     const [spoiler, setSpoiler] = useState(comment.kind === "help")
     const [html, setHtml] = useState("")
     const [error, setError] = useState<string>()
@@ -446,7 +437,6 @@ function SpoilerToggle({ on, onChange }: { on: boolean, onChange: (v: boolean) =
     )
 }
 
-/** Optional rating; hidden behind a link so a comment never feels like it has to be a review */
 function RatingPicker({ value, onChange }: { value: number, onChange: (v: number) => void }) {
     const t = useTranslations('Components.Creations.Page.Community')
     const [open, setOpen] = useState(false)

@@ -58,6 +58,7 @@ import { $isLinkNode, TOGGLE_LINK_COMMAND } from "@lexical/link";
 import { InsertLinkDialog } from "./LinkPlugin";
 import { EnabledTools } from "./RichText";
 import { InsertGifButton } from "./GifPlugin";
+import { InsertEmojiButton } from "./EmojiPlugin";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
 const LowPriority = 1;
@@ -428,6 +429,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
             }
             {enabledTools?.image !== false && <InsertImageButton activeEditor={editor} />}
             {enabledTools?.gif !== false && <InsertGifButton activeEditor={editor} />}
+            {enabledTools?.emoji !== false && <InsertEmojiButton activeEditor={editor} />}
             {enabledTools?.spoiler !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(

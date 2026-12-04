@@ -5,8 +5,7 @@ import { fetchGifs, GifPage } from "../gifs";
 export type { Gif } from "../gifs";
 
 /**
- * Trending GIFs for an empty query, search results otherwise, a page at a time.
- * Pass `enabled: false` to avoid fetching until the picker is opened (KLIPY test keys are rate limited).
+ * Use Klipy powered gifs
  */
 export function useGifs(query: string, enabled = true) {
     const locale = useLocale()

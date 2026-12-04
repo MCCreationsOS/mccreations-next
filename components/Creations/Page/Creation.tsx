@@ -207,7 +207,6 @@ export default function Creation({ creation, collectionName }: { creation: ICont
                             </div>
                         </div>
 
-                        {/* Keeps the conversation visible above the fold; the full section is below */}
                         <CommunityTeaser creation={creation} collection={collectionName} />
                     </div>
                 </div>

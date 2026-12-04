@@ -14,6 +14,7 @@ import { AutoLinkWithMatchersExtension } from './AutoLinkPlugin';
 import { ValidatedLinkExtension } from './LinkPlugin';
 import { ImagesExtension } from './ImagePlugin';
 import { SpoilerExtension } from './SpoilerPlugin';
+import { EmojiExtension } from './EmojiPlugin';
 import { useTranslations } from 'next-intl';
 import { useEffect, useImperativeHandle, useRef, type JSX } from 'react';
 
@@ -33,6 +34,7 @@ export interface EnabledTools {
   image?: boolean;
   spoiler?: boolean;
   gif?: boolean;
+  emoji?: boolean;
 }
 
 const theme = {
@@ -91,6 +93,7 @@ const EditorExtension = defineExtension({
         ClearEditorExtension,
         ImagesExtension,
         SpoilerExtension,
+        EmojiExtension,
     ],
 });
 

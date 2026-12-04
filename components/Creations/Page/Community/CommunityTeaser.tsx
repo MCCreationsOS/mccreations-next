@@ -1,5 +1,4 @@
 'use client'
-/** Sidebar card that keeps the conversation visible above the fold and links down to the Community section */
 import { MessageSquare } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
@@ -12,7 +11,6 @@ import { plainText } from "./utils"
 export default function CommunityTeaser({ creation, collection }: { creation: IContentDoc, collection: CollectionNames }) {
     const t = useTranslations('Components.Creations.Page.Community')
     const ago = useTimeAgo()
-    // Same key as the Community section's discussion list, so SWR fetches it once
     const { comments, totalCount, isLoading } = useComments(creation.slug, collection, SortOptions.Newest)
     const latest = comments?.[0]
     const others = [...new Map((comments ?? []).slice(1).map((c) => [c.handle || c.username, c])).values()].slice(0, 5)
