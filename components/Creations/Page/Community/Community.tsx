@@ -199,7 +199,7 @@ function MomentGrid({ comments, handles }: { comments: IComment[], handles: stri
     )
 }
 
-function Thread({ comment: c, handles, onChanged }: { comment: IComment, handles: string[], onChanged: (id: string, next: IComment | null) => void }) {
+export function Thread({ comment: c, handles, onChanged, allowInteraction = true }: { comment: IComment, handles: string[], onChanged: (id: string, next: IComment | null) => void, allowInteraction?: boolean }) {
     const t = useTranslations('Components.Creations.Page.Community')
     const tc = useTranslations('Components.Creations.Page.Comments')
     const ago = useTimeAgo()
@@ -255,10 +255,12 @@ function Thread({ comment: c, handles, onChanged }: { comment: IComment, handles
                         {c.spoiler ? <McSpoiler><CommentBody html={c.comment} /></McSpoiler> : <CommentBody html={c.comment} />}
                     </div>
                     <div className="flex items-center gap-3 mt-2.5">
-                        <LikeButton id={c._id} likes={c.likes} />
+                        {allowInteraction && <LikeButton id={c._id} likes={c.likes} />}
+                        {allowInteraction && (
                         <button type="button" onClick={() => setReplying(!replying)} className="text-xs font-semibold text-muted-foreground hover:text-white cursor-pointer flex items-center gap-1">
                             <MessageSquare className="w-3.5 h-3.5" />{tc('reply')}
                         </button>
+                        )}
                         {replies.length > 0 && (
                             <button type="button" onClick={() => setOpen(!open)} className="text-xs text-muted-foreground hover:text-white cursor-pointer flex items-center gap-1 ml-auto">
                                 <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", !open && "-rotate-90")} />

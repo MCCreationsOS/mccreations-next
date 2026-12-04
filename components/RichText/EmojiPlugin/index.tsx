@@ -24,6 +24,8 @@ export const EmojiExtension = defineExtension({
 // Custom emoji sections go after the standard categories: named groups first, then ungrouped ones
 const CATEGORIES: (Categories | CategoryConfig)[] = [
   Categories.SUGGESTED,
+  Categories.CUSTOM,
+  ...CUSTOM_EMOJI_GROUPS.map(({ group, name }) => ({ category: Categories.CUSTOM, group, name })),
   Categories.SMILEYS_PEOPLE,
   Categories.ANIMALS_NATURE,
   Categories.FOOD_DRINK,
@@ -32,8 +34,6 @@ const CATEGORIES: (Categories | CategoryConfig)[] = [
   Categories.OBJECTS,
   Categories.SYMBOLS,
   Categories.FLAGS,
-  ...CUSTOM_EMOJI_GROUPS.map(({ group, name }) => ({ category: Categories.CUSTOM, group, name })),
-  Categories.CUSTOM,
 ];
 
 /**
