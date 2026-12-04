@@ -14,6 +14,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import { CreatorAvatar } from '@/app/[locale]/create/formElements'
+import { watermarkKlipyGifs } from "@/app/api/gifs";
 
 export default function Comments({creation, collection}: {creation: IContentDoc, collection: CollectionNames}) {
     const [sort, setSort] = useState(SortOptions.Newest)
@@ -252,7 +253,7 @@ export function Comment({comment, setComments, comments, sort}: {
                     <div>
                         <h3 className='font-bold'>{comment.username}</h3>
                         {rating > 0 && (<Rating className='my-1' value={rating} currentRating={rating} ratings={[rating]} onRate={() => {}} canChange={false}/>)}
-                        <div dangerouslySetInnerHTML={{__html: comment.comment}} className={`max-w-xl mb-2 ${showMore ? '' : 'line-clamp-4'}`} ref={text}></div>
+                        <div dangerouslySetInnerHTML={{__html: watermarkKlipyGifs(comment.comment)}} className={`max-w-xl mb-2 ${showMore ? '' : 'line-clamp-4'}`} ref={text}></div>
                         {canShowMore && (
                             <button
                                 type="button"
@@ -313,7 +314,7 @@ function Reply({reply}: {reply: IComment}) {
                 <CreatorAvatar creator={creator ?? {username: reply.username, handle: reply.handle}} size={10} />
                 <div>
                     <h3 className='font-bold'>{reply.username}</h3>
-                    <div dangerouslySetInnerHTML={{__html: reply.comment}} className="max-w-xl mb-2"></div>
+                    <div dangerouslySetInnerHTML={{__html: watermarkKlipyGifs(reply.comment)}} className="max-w-xl mb-2"></div>
                 </div>
             </div>
         </div>

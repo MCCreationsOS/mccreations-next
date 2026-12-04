@@ -20,6 +20,7 @@ import { COMMENT_KINDS, CollectionNames, CommentKind, IComment, IContentDoc, Sor
 import { cn } from "@/lib/utils"
 import { BLOCK, BlueStars, Chip, KIND_STYLE, KindChip, Label, LikeButton, McAvatar, McSpoiler, PANEL, WELL, useTimeAgo } from "./styles"
 import { creatorHandles, firstImage, isCreator, plainText } from "./utils"
+import { watermarkKlipyGifs } from "@/app/api/gifs"
 
 type Tab = "discussion" | "moments" | "help" | "feedback"
 
@@ -313,7 +314,7 @@ function Thread({ comment: c, handles, onChanged }: { comment: IComment, handles
 /** Comment HTML from the editor. The API sanitizes it before saving. */
 function CommentBody({ html, small }: { html: string, small?: boolean }) {
     return <div className={cn("leading-relaxed break-words [&_img]:mt-2 [&_img]:max-w-full [&_img]:h-auto [&_img:not([width])]:max-w-md [&_img:not([width])]:w-full [&_img]:border-2 [&_img]:border-gray-950 [&_a]:text-primary [&_a]:underline", small ? "text-sm" : "text-[15px]")}
-        dangerouslySetInnerHTML={{ __html: html }} />
+        dangerouslySetInnerHTML={{ __html: watermarkKlipyGifs(html) }} />
 }
 
 /** Shared fields and checks for new comments and replies */

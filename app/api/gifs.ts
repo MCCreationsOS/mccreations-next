@@ -1,3 +1,4 @@
+'use client'
 /**
  * KLIPY GIF API (https://docs.klipy.com/gifs-api).
  *
@@ -82,4 +83,24 @@ export function registerGifShare(slug: string, query: string) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ customer_id: customerId(), q: query.trim() }),
     }).catch(() => { /* analytics only */ })
+}
+
+/** True for media served by KLIPY, which must show the KLIPY watermark wherever it's displayed */
+export function isKlipyUrl(src: string) {
+    try {
+        const { hostname } = new URL(src)
+        return hostname === 'klipy.com' || hostname.endsWith('.klipy.com')
+    } catch {
+        return false
+    }
+}
+
+const KLIPY_IMG = /<img\b[^>]*\bsrc="https?:\/\/(?:[\w-]+\.)*klipy\.com\/[^"]*"[^>]*>/gi
+
+/**
+ * Wraps every KLIPY GIF in saved rich-text HTML in a `.klipy-gif` span, which overlays the KLIPY
+ * watermark (see globals.css). Done when displaying rather than saving, so the stored HTML stays plain.
+ */
+export function watermarkKlipyGifs(html: string) {
+    return html.replace(KLIPY_IMG, (img) => `<span class="klipy-gif">${img}</span>`)
 }

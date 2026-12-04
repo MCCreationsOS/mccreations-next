@@ -45,6 +45,7 @@ import type {
   import {useSharedHistoryContext} from '../HistoryContext';
 import ImageResizer from './ImageResizer';
 import {useTranslations} from 'next-intl';
+import { isKlipyUrl } from '@/app/api/gifs';
 
 function ErrorBoundary({children, onError}: {children: React.ReactNode, onError: (error: Error) => void}) {
   return children
@@ -388,7 +389,8 @@ function ErrorBoundary({children, onError}: {children: React.ReactNode, onError:
     return (
       <Suspense fallback={null}>
         <>
-          <div draggable={draggable}>
+          {/* KLIPY GIFs carry the KLIPY watermark (.klipy-gif in globals.css) */}
+          <div draggable={draggable} className={isKlipyUrl(src) ? 'klipy-gif' : undefined}>
             {isLoadError ? (
               <BrokenImage />
             ) : (

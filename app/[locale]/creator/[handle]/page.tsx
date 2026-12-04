@@ -14,6 +14,7 @@ import SubscribeButton from "@/components/ui/client_buttons/SubscribeButton";
 import { Button } from "@/components/ui/button";
 import { EditAbout, EditCustomCss, EditProfileImages, EditSocialLinks } from "./creatorEdit";
 import CreatorCreationsMore from "./CreatorCreationsMore";
+import { watermarkKlipyGifs } from "@/app/api/gifs";
 
 // Scope CSS to the creator's profile
 function scopeCreatorCss(css?: string) {
@@ -200,7 +201,7 @@ async function CreatorProfile({ handle, locale }: { handle: string, locale: stri
                 {creator.about && (
                     <div>
                     <h2 className="font-semibold mb-2">{t("Pages.Creator.handle.about")}</h2>
-                    <p className="text-sm whitespace-pre-line" dangerouslySetInnerHTML={{__html: creator.about}}></p>
+                    <p className="text-sm whitespace-pre-line" dangerouslySetInnerHTML={{__html: watermarkKlipyGifs(creator.about)}}></p>
                     <EditAbout params={{handle}} />
                     </div>
                 )}

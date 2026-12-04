@@ -63,7 +63,11 @@ export function InsertGifButton({ activeEditor }: { activeEditor: LexicalEditor 
         </button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-80 p-3 flex flex-col gap-2">
-        <Input type="search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Gifs.search')} aria-label={t('Gifs.search')} />
+        {/* KLIPY requires its "Powered by KLIPY" logo next to the search box */}
+        <div className="relative">
+          <Input type="search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Gifs.search')} aria-label={t('Gifs.search')} className="pr-28" />
+          <img src="/klipy_search.svg" alt={t('Gifs.powered_by')} className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-auto pointer-events-none select-none" />
+        </div>
         <div ref={scrollBox} className="h-72 overflow-y-auto">
           {isLoading ? (
             <div className="h-full grid place-items-center"><Loader2 className="w-5 h-5 animate-spin text-muted-foreground" /></div>
@@ -77,7 +81,7 @@ export function InsertGifButton({ activeEditor }: { activeEditor: LexicalEditor 
                 const preview = gif.file.sm.webp ?? gif.file.sm.gif;
                 return (
                   <button key={gif.id} type="button" onClick={() => insert(gif)} title={gif.title}
-                    className="aspect-square bg-black/30 cursor-pointer overflow-hidden border-2 border-transparent hover:border-primary focus-visible:border-primary outline-none"
+                    className="relative aspect-square bg-black/30 cursor-pointer overflow-hidden border-2 border-transparent hover:border-primary focus-visible:border-primary outline-none"
                     style={gif.blur_preview ? { backgroundImage: `url(${gif.blur_preview})`, backgroundSize: 'cover' } : undefined}>
                     <img src={preview.url} alt={gif.title} loading="lazy" className="w-full h-full object-cover" />
                   </button>
@@ -89,7 +93,6 @@ export function InsertGifButton({ activeEditor }: { activeEditor: LexicalEditor 
             </div>
           )}
         </div>
-        <p className="text-[10px] uppercase tracking-wider text-muted-foreground text-right">{t('Gifs.powered_by')}</p>
       </PopoverContent>
     </Popover>
   );
