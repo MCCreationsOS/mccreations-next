@@ -38,3 +38,4 @@ firebase/.env
 .env.sentry-build-plugin
 
 certificates
+tsconfig.tsbuildinfo

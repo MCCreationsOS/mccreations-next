@@ -110,13 +110,13 @@ module.exports = withNextIntl(nextConfig)
 
 // Injected content via Sentry wizard below
 
-const { withSentryConfig } = require("@sentry/nextjs");
+const { withSentryConfig } = require("@sentry/nextjs/config");
 
 module.exports = withSentryConfig(
   module.exports,
   {
     // For all available options, see:
-    // https://github.com/getsentry/sentry-webpack-plugin#options
+    // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build/
 
     org: "mccreations",
     project: "mccreations-next",
@@ -130,17 +130,19 @@ module.exports = withSentryConfig(
     // Upload a larger set of source maps for prettier stack traces (increases build time)
     widenClientFileUpload: false,
 
-    // Route browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers.
-    // This can increase your server load as well as your hosting bill.
-    // Note: Check that the configured route will not match with your Next.js middleware, otherwise reporting of client-
-    // side errors will fail.
-    tunnelRoute: "/monitoring",
+    // The ad-blocker tunnel is no longer set here: see `tunnel` in instrumentation-client.ts and
+    // serveTunnelIntegration() in sentry.server.config.ts
 
-    // Hides source maps from generated client bundles
-    hideSourceMaps: true,
+    // Remove source maps from the deployed client bundles once they've been uploaded to Sentry
+    sourcemaps: {
+      deleteSourcemapsAfterUpload: true,
+    },
 
-    // Automatically tree-shake Sentry logger statements to reduce bundle size
-    disableLogger: true,
-    // Sample rates are runtime options: they live in sentry.{client,server,edge}.config.ts
+    // Tree-shake Sentry's debug logging out of the bundles to reduce their size
+    bundleSizeOptimizations: {
+      excludeDebugStatements: true,
+    },
+
+    // Sample rates are runtime options: they live in instrumentation-client.ts and sentry.{server,edge}.config.ts
   }
 );

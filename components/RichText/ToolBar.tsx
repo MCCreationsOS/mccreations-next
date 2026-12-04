@@ -247,6 +247,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
                 }}
                 className="p-2 m-0 hover:bg-white/10"
                 aria-label={t("Components.RichText.Toolbar.undo")}
+                title={t("Components.RichText.Toolbar.undo")}
                 type="button"
             >
                 <Undo className="w-4 h-4" />
@@ -259,6 +260,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
                 }}
                 className="p-2 m-0 hover:bg-white/10"
                 aria-label={t("Components.RichText.Toolbar.redo")}
+                title={t("Components.RichText.Toolbar.redo")}
                 type="button"
             >
                 <Redo className="w-4 h-4" />
@@ -273,6 +275,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
                     "p-2 m-0 hover:bg-white/10" + (isBold ? "bg-white/10" : "")
                 }
                 aria-label={t("Components.RichText.Toolbar.bold")}
+                title={t("Components.RichText.Toolbar.bold")}
                 type="button"
             >
                 <Bold className="w-4 h-4" />
@@ -287,6 +290,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
                     (isItalic ? "bg-white/10" : "")
                 }
                 aria-label={t("Components.RichText.Toolbar.italic")}
+                title={t("Components.RichText.Toolbar.italic")}
                 type="button"
             >
                 <Italic className="w-4 h-4" />
@@ -301,6 +305,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
                     (isUnderline ? "bg-white/10" : "")
                 }
                 aria-label={t("Components.RichText.Toolbar.underline")}
+                title={t("Components.RichText.Toolbar.underline")}
                 type="button"
             >
                 <Underline className="w-4 h-4" />
@@ -318,6 +323,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
                     (isStrikethrough ? "bg-white/10" : "")
                 }
                 aria-label={t("Components.RichText.Toolbar.strikethrough")}
+                title={t("Components.RichText.Toolbar.strikethrough")}
                 type="button"
             >
                 <Strikethrough className="w-4 h-4" />
@@ -332,6 +338,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
                 }}
                 className={"p-2 m-0 hover:bg-white/10"}
                 aria-label={t("Components.RichText.Toolbar.bullet_list")}
+                title={t("Components.RichText.Toolbar.bullet_list")}
                 type="button"
             >
                 <List className="w-4 h-4" />
@@ -340,7 +347,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
             {enabledTools?.bold !== false && enabledTools?.italic !== false && enabledTools?.underline !== false && enabledTools?.strikethrough !== false && enabledTools?.list !== false && <Divider />}
             {enabledTools?.style !== false && <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className={"p-2 m-0 hover:bg-white/10"} type="button" aria-label={t("Components.RichText.Toolbar.paragraph")}>
+                <button className={"p-2 m-0 hover:bg-white/10"} type="button" aria-label={t("Components.RichText.Toolbar.paragraph")} title={t("Components.RichText.Toolbar.paragraph")}>
                   <Pilcrow className="w-4 h-4" />
                 </button>
               </DropdownMenuTrigger>
@@ -356,7 +363,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
             }
             {enabledTools?.color !== false && <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className={"p-2 m-0 hover:bg-white/10"} type="button" aria-label={t("Components.RichText.Toolbar.font_color")}>
+                <button className={"p-2 m-0 hover:bg-white/10"} type="button" aria-label={t("Components.RichText.Toolbar.font_color")} title={t("Components.RichText.Toolbar.font_color")}>
                   <Baseline className="w-4 h-4" />
                 </button>
               </DropdownMenuTrigger>
@@ -372,7 +379,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
             }
             {enabledTools?.fill !== false && <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className={"p-2 m-0 hover:bg-white/10"} type="button" aria-label={t("Components.RichText.Toolbar.background_color")}>
+                <button className={"p-2 m-0 hover:bg-white/10"} type="button" aria-label={t("Components.RichText.Toolbar.background_color")} title={t("Components.RichText.Toolbar.background_color")}>
                   <PaintBucket className="w-4 h-4" />
                 </button>
               </DropdownMenuTrigger>
@@ -389,7 +396,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
             {enabledTools?.style !== false && enabledTools?.color !== false && enabledTools?.fill !== false && <Divider />}
             {enabledTools?.align !== false && <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="p-2 m-0 hover:bg-white/10" type="button" aria-label={t("Components.RichText.Toolbar.align")}>
+                <button className="p-2 m-0 hover:bg-white/10" type="button" aria-label={t("Components.RichText.Toolbar.align")} title={t("Components.RichText.Toolbar.align")}>
                   <AlignLeft className="w-4 h-4" />
                 </button>
               </DropdownMenuTrigger>
@@ -403,7 +410,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
             }
             {enabledTools?.link !== false && <Dialog open={linkEditDialogOpen} onOpenChange={setLinkEditDialogOpen}>
                 <DialogTrigger asChild>
-                    <button className="p-2 m-0 hover:bg-white/10" type="button" aria-label={t("Components.RichText.Toolbar.link")} onClick={() => {
+                    <button className="p-2 m-0 hover:bg-white/10" type="button" aria-label={t("Components.RichText.Toolbar.link")} title={t("Components.RichText.Toolbar.link")} onClick={() => {
                         if(isLink) {
                             activeEditor.dispatchCommand(TOGGLE_LINK_COMMAND, null)
                         }
@@ -429,6 +436,7 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
                     );
                 }}
                 aria-label={t("Components.RichText.Toolbar.spoiler")}
+                title={t("Components.RichText.Toolbar.spoiler")}
                 className="p-2 m-0 hover:bg-white/10"
                 type="button"
             >
