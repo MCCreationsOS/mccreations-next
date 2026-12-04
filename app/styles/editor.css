@@ -221,37 +221,38 @@ pre::-webkit-scrollbar-thumb {
   background: #999;
 }
 
-.editor-container span.editor-image {
+span.editor-image {
   cursor: default;
   display: inline-block;
   position: relative;
   user-select: none;
 }
 
-.editor-container .editor-image img {
+.editor-image img {
+  display: block;
   max-width: 100%;
   cursor: default;
 }
 
-.editor-container .editor-image img.focused {
-  outline: 2px solid rgb(60, 132, 244);
+.editor-image img.focused {
+  outline: 2px solid var(--primary);
   user-select: none;
 }
 
-.editor-container .editor-image img.focused.draggable {
+.editor-image img.focused.draggable {
   cursor: grab;
 }
 
-.editor-container .editor-image img.focused.draggable:active {
+.editor-image img.focused.draggable:active {
   cursor: grabbing;
 }
 
-.editor-container .editor-image .image-caption-container .tree-view-output {
+.editor-image .image-caption-container .tree-view-output {
   margin: 0;
   border-radius: 0;
 }
 
-.editor-container .editor-image .image-caption-container {
+.editor-image .image-caption-container {
   display: block;
   position: absolute;
   bottom: 4px;
@@ -266,7 +267,7 @@ pre::-webkit-scrollbar-thumb {
   overflow: hidden;
 }
 
-.editor-container .editor-image .image-caption-button {
+.editor-image .image-caption-button {
   display: block;
   position: absolute;
   bottom: 20px;
@@ -286,11 +287,11 @@ pre::-webkit-scrollbar-thumb {
   user-select: none;
 }
 
-.editor-container .editor-image .image-caption-button:hover {
+.editor-image .image-caption-button:hover {
   background-color: #474747;
 }
 
-.editor-container .editor-image .image-edit-button {
+.editor-image .image-edit-button {
   border: 1px solid rgba(0, 0, 0, 0.3);
   border-radius: 5px;
   background-image: url(/icons/edit.svg);
@@ -307,65 +308,43 @@ pre::-webkit-scrollbar-thumb {
   user-select: none;
 }
 
-.editor-container .editor-image .image-edit-button:hover {
+.editor-image .image-edit-button:hover {
   background-color: rgba(60, 132, 244, 0.1);
 }
 
-.editor-container .editor-image .image-resizer {
+.editor-image .image-resizer {
   display: block;
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
   position: absolute;
-  background-color: rgb(60, 132, 244);
-  border: 1px solid #fff;
+  background-color: var(--primary);
+  border: 2px solid #fff;
+  touch-action: none;
 }
 
-.editor-container .editor-image .image-resizer.image-resizer-n {
-  top: -6px;
-  left: 48%;
-  cursor: n-resize;
+/* Corners only: images always resize proportionally */
+.editor-image .image-resizer.image-resizer-ne {
+  top: -5px;
+  right: -5px;
+  cursor: nesw-resize;
 }
 
-.editor-container .editor-image .image-resizer.image-resizer-ne {
-  top: -6px;
-  right: -6px;
-  cursor: ne-resize;
-}
-
-.editor-container .editor-image .image-resizer.image-resizer-e {
-  bottom: 48%;
-  right: -6px;
-  cursor: e-resize;
-}
-
-.editor-container .editor-image .image-resizer.image-resizer-se {
-  bottom: -2px;
-  right: -6px;
+.editor-image .image-resizer.image-resizer-se {
+  bottom: -5px;
+  right: -5px;
   cursor: nwse-resize;
 }
 
-.editor-container .editor-image .image-resizer.image-resizer-s {
-  bottom: -2px;
-  left: 48%;
-  cursor: s-resize;
+.editor-image .image-resizer.image-resizer-sw {
+  bottom: -5px;
+  left: -5px;
+  cursor: nesw-resize;
 }
 
-.editor-container .editor-image .image-resizer.image-resizer-sw {
-  bottom: -2px;
-  left: -6px;
-  cursor: sw-resize;
-}
-
-.editor-container .editor-image .image-resizer.image-resizer-w {
-  bottom: 48%;
-  left: -6px;
-  cursor: w-resize;
-}
-
-.editor-container .editor-image .image-resizer.image-resizer-nw {
-  top: -6px;
-  left: -6px;
-  cursor: nw-resize;
+.editor-image .image-resizer.image-resizer-nw {
+  top: -5px;
+  left: -5px;
+  cursor: nwse-resize;
 }
 
 .editor-container.compact .toolbar {

@@ -70,23 +70,16 @@ export default function ImageResizer({
     : editorRootElement !== null
     ? editorRootElement.getBoundingClientRect().width - 20
     : 100;
-  const maxHeightContainer =
-    editorRootElement !== null
-      ? editorRootElement.getBoundingClientRect().height - 20
-      : 100;
 
   const minWidth = 100;
-  const minHeight = 100;
   const t = useTranslations()
 
   const setStartCursor = (direction: number) => {
-    const ew = direction === Direction.east || direction === Direction.west;
-    const ns = direction === Direction.north || direction === Direction.south;
     const nwse =
       (direction & Direction.north && direction & Direction.west) ||
       (direction & Direction.south && direction & Direction.east);
 
-    const cursorDir = ew ? 'ew' : ns ? 'ns' : nwse ? 'nwse' : 'nesw';
+    const cursorDir = nwse ? 'nwse' : 'nesw';
 
     if (editorRootElement !== null) {
       editorRootElement.style.setProperty(
@@ -170,54 +163,23 @@ export default function ImageResizer({
     const image = imageRef.current;
     const positioning = positioningRef.current;
 
-    const isHorizontal =
-      positioning.direction & (Direction.east | Direction.west);
-    const isVertical =
-      positioning.direction & (Direction.south | Direction.north);
-
     if (image !== null && positioning.isResizing) {
       const zoom = calculateZoomLevel(image);
-      // Corner cursor
-      if (isHorizontal && isVertical) {
-        let diff = Math.floor(positioning.startX - event.clientX / zoom);
-        diff = positioning.direction & Direction.east ? -diff : diff;
+      // Only corner handles exist, and width and height always change together so the image keeps
+      // its aspect ratio. Dragging away from the image's centre makes it bigger.
+      let diff = Math.floor(positioning.startX - event.clientX / zoom);
+      diff = positioning.direction & Direction.east ? -diff : diff;
 
-        const width = clamp(
-          positioning.startWidth + diff,
-          minWidth,
-          maxWidthContainer,
-        );
-
-        const height = width / positioning.ratio;
-        image.style.width = `${width}px`;
-        image.style.height = `${height}px`;
-        positioning.currentHeight = height;
-        positioning.currentWidth = width;
-      } else if (isVertical) {
-        let diff = Math.floor(positioning.startY - event.clientY / zoom);
-        diff = positioning.direction & Direction.south ? -diff : diff;
-
-        const height = clamp(
-          positioning.startHeight + diff,
-          minHeight,
-          maxHeightContainer,
-        );
-
-        image.style.height = `${height}px`;
-        positioning.currentHeight = height;
-      } else {
-        let diff = Math.floor(positioning.startX - event.clientX / zoom);
-        diff = positioning.direction & Direction.east ? -diff : diff;
-
-        const width = clamp(
-          positioning.startWidth + diff,
-          minWidth,
-          maxWidthContainer,
-        );
-
-        image.style.width = `${width}px`;
-        positioning.currentWidth = width;
-      }
+      const width = clamp(
+        positioning.startWidth + diff,
+        minWidth,
+        maxWidthContainer,
+      );
+      const height = width / positioning.ratio;
+      image.style.width = `${width}px`;
+      image.style.height = `${height}px`;
+      positioning.currentHeight = height;
+      positioning.currentWidth = width;
     }
   };
   const handlePointerUp = () => {
@@ -237,6 +199,8 @@ export default function ImageResizer({
       positioning.isResizing = false;
 
       controlWrapper.classList.remove('image-control-wrapper--resizing');
+      // Hand the height back to CSS so it keeps following the width (e.g. on narrower screens)
+      image.style.height = 'auto';
 
       setEndCursor();
       onResizeEnd(width, height);
@@ -258,21 +222,9 @@ export default function ImageResizer({
         </button>
       )}
       <div
-        className="image-resizer image-resizer-n"
-        onPointerDown={(event) => {
-          handlePointerDown(event, Direction.north);
-        }}
-      />
-      <div
         className="image-resizer image-resizer-ne"
         onPointerDown={(event) => {
           handlePointerDown(event, Direction.north | Direction.east);
-        }}
-      />
-      <div
-        className="image-resizer image-resizer-e"
-        onPointerDown={(event) => {
-          handlePointerDown(event, Direction.east);
         }}
       />
       <div
@@ -282,21 +234,9 @@ export default function ImageResizer({
         }}
       />
       <div
-        className="image-resizer image-resizer-s"
-        onPointerDown={(event) => {
-          handlePointerDown(event, Direction.south);
-        }}
-      />
-      <div
         className="image-resizer image-resizer-sw"
         onPointerDown={(event) => {
           handlePointerDown(event, Direction.south | Direction.west);
-        }}
-      />
-      <div
-        className="image-resizer image-resizer-w"
-        onPointerDown={(event) => {
-          handlePointerDown(event, Direction.west);
         }}
       />
       <div

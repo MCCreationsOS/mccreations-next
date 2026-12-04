@@ -37,7 +37,11 @@ import {useTranslations} from 'next-intl';
 import { useForm } from '@tanstack/react-form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import ImageDropzone from '../ImageDropzone';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { ChevronDown, Image as ImageIcon, Upload } from 'lucide-react';
+import { Uploader } from '@/app/api/upload';
+import { useTokenOrKey } from '@/app/api/hooks/users';
+import { toast } from 'sonner';
 
 export type InsertImagePayload = Readonly<ImagePayload>;
 
@@ -87,81 +91,82 @@ export function InsertImageUriDialogBody({
   );
 }
 
-export function InsertImageUploadedDialogBody({
-  onClick,
-}: {
-  onClick: (payload: InsertImagePayload) => void;
-}) {
-  const t = useTranslations()
-  const form = useForm({
-    defaultValues: {
-      src: '',
-      altText: '',
-    },
-    onSubmit:({value}) => {
-      onClick(value)
-    }
-  })
-
-  return (
-    <>
-    <form onSubmit={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        form.handleSubmit()
-    }} className='flex flex-col gap-2'>
-      <form.Field name="src" children={(field) => (
-        <>
-          <ImageDropzone forWhat={"comment"} onImagesUploaded={(f) => {field.handleChange(f[0]?.url ?? "")}} allowMultiple={false}/>
-        </>
-      )}/>
-      <form.Field name="altText" children={(field) => (
-        <>
-          <Input value={field.state.value} onBlur={field.handleBlur} onChange={(e) => {field.handleChange(e.target.value)}} placeholder={t('Components.RichText.Image.alt_text')} />
-        </>
-      )}/>
-      <Button type="submit">{t('Components.RichText.Image.insert')}</Button>
-    </form>
-    </>
-  );
-}
-
-export function InsertImageDialog({
+/**
+ * Toolbar control for images. The icon opens the file picker and uploads straight away; the chevron
+ * opens a small menu to upload or insert an image from a link instead.
+ *
+ * The file input lives here, outside the popover, so it stays mounted while the system file picker
+ * has focus (a popover would close and unmount it, losing the chosen file).
+ */
+export function InsertImageButton({
   activeEditor,
 }: {
   activeEditor: LexicalEditor;
 }): JSX.Element {
-  const [mode, setMode] = useState<null | 'url' | 'file'>(null);
-  const hasModifier = useRef(false);
   const t = useTranslations()
+  const {token} = useTokenOrKey();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
-  useEffect(() => {
-    hasModifier.current = false;
-    const handler = (e: KeyboardEvent) => {
-      hasModifier.current = e.altKey;
-    };
-    document.addEventListener('keydown', handler);
-    return () => {
-      document.removeEventListener('keydown', handler);
-    };
-  }, [activeEditor]);
-
-  const onClick = (payload: InsertImagePayload) => {
+  const insert = (payload: InsertImagePayload) => {
     activeEditor.dispatchCommand(INSERT_IMAGE_COMMAND, payload);
-    // Popup.close();
+  };
+
+  const pickFile = () => {
+    setMenuOpen(false);
+    fileInputRef.current?.click();
+  };
+
+  const upload = (file: File) => {
+    setUploading(true);
+    const toastId = toast.loading(t('Components.RichText.Images.uploading'));
+    const uploader = new Uploader([file], token, "comment");
+    uploader.onComplete = (uploadedFiles) => {
+      toast.dismiss(toastId);
+      setUploading(false);
+      const location = uploadedFiles[0]?.location;
+      if (location) insert({src: location, altText: ""});
+    };
+    uploader.onError = (error) => {
+      toast.error(error.message, {id: toastId});
+      setUploading(false);
+    };
+    uploader.upload().catch(() => { /* reported through onError */ });
   };
 
   return (
-    <>
-      {!mode && (
-        <div className='flex flex-row gap-2'>
-            <Button variant="secondary" onClick={() => setMode('url')}><span>{t('Components.RichText.Images.insert_url')}</span></Button>
-            <Button variant="secondary" onClick={() => setMode('file')}><span>{t('Components.RichText.Images.insert_file')}</span></Button>
-        </div>
-      )}
-      {mode === 'url' && <InsertImageUriDialogBody onClick={onClick} />}
-      {mode === 'file' && <InsertImageUploadedDialogBody onClick={onClick} />}
-    </>
+    <div className="flex items-stretch">
+      <input ref={fileInputRef} type="file" accept="image/*" hidden onChange={(e) => {
+        const file = e.target.files?.[0];
+        // Clear it so picking the same file again still fires onChange
+        e.target.value = "";
+        if (file) upload(file);
+      }} />
+      <button className="p-2 m-0 cursor-pointer hover:bg-white/10 disabled:opacity-50 disabled:cursor-wait" type="button" disabled={uploading}
+        aria-label={t("Components.RichText.Toolbar.image")} title={t('Components.RichText.Images.upload')} onClick={pickFile}>
+        <ImageIcon className="w-4 h-4" />
+      </button>
+      <Popover open={menuOpen} onOpenChange={setMenuOpen}>
+        <PopoverTrigger asChild>
+          <button className="px-0.5 m-0 cursor-pointer hover:bg-white/10" type="button" aria-label={t('Components.RichText.Images.more_options')}>
+            <ChevronDown className="w-3 h-3" />
+          </button>
+        </PopoverTrigger>
+        <PopoverContent align="start" className="p-3 flex flex-col gap-3">
+          <Button variant="secondary" type="button" disabled={uploading} onClick={pickFile}>
+            <span className="flex items-center gap-2"><Upload className="w-4 h-4" />{t('Components.RichText.Images.upload')}</span>
+          </Button>
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <div className="h-px flex-1 bg-white/15" />{t('Components.RichText.Images.from_link')}<div className="h-px flex-1 bg-white/15" />
+          </div>
+          <InsertImageUriDialogBody onClick={(payload) => {
+            insert(payload);
+            setMenuOpen(false);
+          }} />
+        </PopoverContent>
+      </Popover>
+    </div>
   );
 }
 

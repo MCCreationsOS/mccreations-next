@@ -27,7 +27,7 @@ import {
 import { $createHeadingNode, HeadingTagType } from "@lexical/rich-text";
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as React from "react";
-import { InsertImageDialog } from "./ImagePlugin";
+import { InsertImageButton } from "./ImagePlugin";
 // import { Popup } from '@/components/Popup/Popup';
 import { useTranslations } from "next-intl";
 import {
@@ -38,7 +38,6 @@ import {
     Baseline,
     Bold,
     FoldVertical,
-    Image,
     Italic,
     Link,
     List,
@@ -58,6 +57,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { $isLinkNode, TOGGLE_LINK_COMMAND } from "@lexical/link";
 import { InsertLinkDialog } from "./LinkPlugin";
 import { EnabledTools } from "./RichText";
+import { InsertGifButton } from "./GifPlugin";
 
 const LowPriority = 1;
 
@@ -448,20 +448,8 @@ export default function ToolbarPlugin({ enabledTools }: { enabledTools?: Enabled
                 </DialogContent>
             </Dialog>
             }
-            {enabledTools?.image !== false && <Dialog>
-              <DialogTrigger asChild>
-                <button className="p-2 m-0 hover:bg-white/10" type="button" aria-label={t("Components.RichText.Toolbar.image")}>
-                  <Image className="w-4 h-4" />
-                </button>
-              </DialogTrigger>
-              <DialogContent className="py-4">
-                <DialogHeader>
-                  <DialogTitle>Insert Image</DialogTitle>
-                </DialogHeader>
-                <InsertImageDialog activeEditor={editor} />
-              </DialogContent>
-            </Dialog>
-            }
+            {enabledTools?.image !== false && <InsertImageButton activeEditor={editor} />}
+            {enabledTools?.gif !== false && <InsertGifButton activeEditor={editor} />}
             {enabledTools?.spoiler !== false && <button
                 onClick={() => {
                     editor.dispatchCommand(

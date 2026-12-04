@@ -312,7 +312,7 @@ function Thread({ comment: c, handles, onChanged }: { comment: IComment, handles
 
 /** Comment HTML from the editor. The API sanitizes it before saving. */
 function CommentBody({ html, small }: { html: string, small?: boolean }) {
-    return <div className={cn("leading-relaxed break-words [&_img]:mt-2 [&_img]:max-w-md [&_img]:w-full [&_img]:border-2 [&_img]:border-gray-950 [&_a]:text-primary [&_a]:underline", small ? "text-sm" : "text-[15px]")}
+    return <div className={cn("leading-relaxed break-words [&_img]:mt-2 [&_img]:max-w-full [&_img]:h-auto [&_img:not([width])]:max-w-md [&_img:not([width])]:w-full [&_img]:border-2 [&_img]:border-gray-950 [&_a]:text-primary [&_a]:underline", small ? "text-sm" : "text-[15px]")}
         dangerouslySetInnerHTML={{ __html: html }} />
 }
 

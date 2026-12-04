@@ -91,17 +91,25 @@ function ErrorBoundary({children, onError}: {children: React.ReactNode, onError:
     onError: () => void;
   }): JSX.Element {
     useSuspenseImage(src);
+    // An unresized image gets an explicit pixel width (its natural width, capped at maxWidth). With only
+    // a percentage max-width, the wrapping span sizes itself to the full natural width and the corner
+    // handles end up far from the image.
+    const [naturalWidth, setNaturalWidth] = useState(0);
+    const displayWidth = width !== 'inherit' ? width : naturalWidth ? Math.min(naturalWidth, maxWidth) : undefined;
     return (
       <img
         className={className || undefined}
         src={src}
         alt={altText}
         ref={imageRef}
+        // Only the width is applied; height follows it so the image keeps its aspect ratio even when
+        // the editor is narrower than the saved width. (The resizer sets both while dragging.)
         style={{
-          height,
-          maxWidth,
-          width,
+          width: displayWidth,
+          height: 'auto',
+          maxWidth: '100%',
         }}
+        onLoad={(e) => setNaturalWidth(e.currentTarget.naturalWidth)}
         onError={onError}
         draggable="false"
       />

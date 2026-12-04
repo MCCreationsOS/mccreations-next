@@ -113,8 +113,10 @@ import type {
       const element = document.createElement('img');
       element.setAttribute('src', this.__src);
       element.setAttribute('alt', this.__altText);
-      element.setAttribute('width', this.__width.toString());
-      element.setAttribute('height', this.__height.toString());
+      // Unresized images have 'inherit', which isn't a valid attribute value; leave them unsized.
+      // Published pages keep height auto, so these only set the size and aspect ratio.
+      if (this.__width !== 'inherit') element.setAttribute('width', Math.round(this.__width).toString());
+      if (this.__height !== 'inherit') element.setAttribute('height', Math.round(this.__height).toString());
       return {element};
     }
   

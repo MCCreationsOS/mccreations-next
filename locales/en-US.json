@@ -1119,7 +1119,17 @@
             "Images": {
                 "add_caption": "Add a caption",
                 "insert_url": "Insert Image URL",
-                "insert_file": "Insert Image File"
+                "insert_file": "Insert Image File",
+                "upload": "Upload from your computer",
+                "from_link": "or insert from a link",
+                "more_options": "More image options",
+                "uploading": "Uploading image..."
+            },
+            "Gifs": {
+                "search": "Search KLIPY",
+                "powered_by": "Powered by KLIPY",
+                "empty": "No GIFs found",
+                "error": "Couldn't load GIFs. Try again in a moment."
             },
             "Toolbar": {
                 "undo": "Undo",
@@ -1138,7 +1148,8 @@
                 "center_align": "Center Align",
                 "right_align": "Right Align",
                 "justify_align": "Justify Align",
-                "spoiler": "Spoiler"
+                "spoiler": "Spoiler",
+                "gif": "GIF"
             },
             "Image": {
                 "url": "Image URL",
