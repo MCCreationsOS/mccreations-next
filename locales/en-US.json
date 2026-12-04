@@ -1077,7 +1077,13 @@
             "set_link": "Set Link",
             "remove": "Remove {name}",
             "invalid_type": "Only {type} files can be uploaded here",
-            "upload_failed": "Upload failed"
+            "upload_failed": "Upload failed",
+            "add_images": "Add images",
+            "add_image": "Upload an image",
+            "replace": "Replace image",
+            "hint": "PNG, JPG, GIF or WebP, up to {max_size}",
+            "cover": "Cover",
+            "reorder_hint": "Drag to reorder. The first image is used as the cover."
         },
         "Navbar": {
             "LanguageSwitcher": {
@@ -1132,6 +1138,7 @@
                 "error": "Couldn't load GIFs. Try again in a moment."
             },
             "Toolbar": {
+                "align": "Align",
                 "undo": "Undo",
                 "redo": "Redo",
                 "bold": "Bold",

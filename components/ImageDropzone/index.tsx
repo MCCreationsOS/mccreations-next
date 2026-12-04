@@ -4,15 +4,14 @@ import { FilePreview } from '@/app/api/types'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { FileRejection, useDropzone } from 'react-dropzone'
-import { Plus, UploadCloud, X } from 'lucide-react'
+import { ImagePlus, ImageUp, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useTokenOrKey } from '@/app/api/hooks/users'
 import { toast } from 'sonner'
 import { DragDropContext, Draggable, Droppable, DropResult, ResponderProvided } from '@hello-pangea/dnd'
-import { Button } from '../ui/button'
+import { cn } from '@/lib/utils'
 import { Uploader } from '@/app/api/upload'
 import { shimmer, toBase64 } from '../skeletons/imageShimmer'
-import { Progress } from '../ui/progress'
 
 /**
  * The representation of an uploaded image
@@ -160,59 +159,104 @@ const ImageDropzone = ({ forWhat, presetImage, onImagesUploaded, allowMultiple, 
             })
     }
 
-    return (
-        <div className='flex flex-col md:flex-row gap-4 w-[100%] overflow-auto'>
-                <div {...getRootProps()} className='w-150px h-150px relative'>
-                    <input {...getInputProps({ name: 'file' })} />
-                    <div className="max-w-[300px] h-[150px] w-fit min-w-[150px] relative group">
-                        {!allowMultiple && files.length === 1 && <Image className="object-cover hover:opacity-50 max-w-[300px] h-[150px] w-fit" src={files[0].url ? files[0].url : "/defaultBanner.png"} width={1920} height={1080} alt=''></Image>}
-                        <div className="absolute top-0 left-0 w-full h-full flex flex-col items-center justify-center bg-black/50 p-4">
-                            <UploadCloud></UploadCloud>
-                            {isDragActive ? (
-                                <span>{t('Components.Dropzone.hovering')}</span>
-                            ) : (
-                                <span>{t('Components.Dropzone.dropzone')}</span>
-                            )}
-                        </div>
-                    </div>
-                    {!allowMultiple && progress !== 100 && <Progress value={progress} className="absolute bottom-0 left-0 w-full"    />}
+    const singleImage = !allowMultiple ? files[0] : undefined
+    const singleUploading = !allowMultiple && progress !== 100
+
+    // Single image (banners, icons): the slot shows the current image and is clicked to replace it
+    if (!allowMultiple) {
+        return (
+            <div {...getRootProps()} className={cn('group relative w-full max-w-md aspect-video cursor-pointer overflow-hidden',
+                !singleImage?.url && EMPTY_SLOT, isDragActive && DRAG_ACTIVE)}>
+                <input {...getInputProps({ name: 'file' })} />
+                {singleImage?.url && <Image className="absolute inset-0 w-full h-full object-cover" src={singleImage.url} width={1280} height={720} alt='' />}
+                <div className={cn('absolute inset-0 flex flex-col items-center justify-center gap-1 p-4 text-center transition-opacity',
+                    singleImage?.url ? 'bg-black/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100' : '', isDragActive && 'opacity-100')}>
+                    <ImageUp className="w-6 h-6" />
+                    <span className="font-bold text-sm">
+                        {isDragActive ? t('Components.Dropzone.hovering') : singleImage?.url ? t('Components.Dropzone.replace') : t('Components.Dropzone.add_image')}
+                    </span>
+                    {!singleImage?.url && <span className="text-xs text-muted-foreground">{t('Components.Dropzone.hint', { max_size: `${MAX_IMAGE_SIZE_MB}MB` })}</span>}
                 </div>
-            {(allowMultiple) ?
-             <DragDropContext onDragEnd={onDragEnd}>
-                <Droppable droppableId="droppable" direction="horizontal">
-                {(provided, snapshot) => (
-                        <div ref={provided.innerRef} className="flex flex-row gap-2 overflow-auto flex-nowrap" {...provided.droppableProps}>
-                            {filesWithProgress.map((file, idx) =>
-                                (
+                {singleUploading && <UploadBar value={progress} />}
+            </div>
+        )
+    }
+
+    // Gallery: an "add" slot, then the images in order. The first one is the creation's cover.
+    return (
+        <div className="flex flex-col gap-2 w-full min-w-0">
+            <div className="flex flex-row gap-2 w-full min-w-0">
+                <div {...getRootProps()} className={cn(TILE, EMPTY_SLOT, 'shrink-0 cursor-pointer flex flex-col items-center justify-center gap-1 p-3 text-center hover:text-white text-muted-foreground transition-colors',
+                    isDragActive && DRAG_ACTIVE)}>
+                    <input {...getInputProps({ name: 'file' })} />
+                    <ImagePlus className="w-6 h-6" />
+                    <span className="font-bold text-sm text-white">{isDragActive ? t('Components.Dropzone.hovering') : t('Components.Dropzone.add_images')}</span>
+                    <span className="text-[11px] leading-tight">{t('Components.Dropzone.hint', { max_size: `${MAX_IMAGE_SIZE_MB}MB` })}</span>
+                </div>
+                <DragDropContext onDragEnd={onDragEnd}>
+                    <Droppable droppableId="droppable" direction="horizontal">
+                        {(provided) => (
+                            <div ref={provided.innerRef} className="flex flex-row gap-2 overflow-x-auto flex-nowrap min-w-0 pb-1" {...provided.droppableProps}>
+                                {filesWithProgress.map((file, idx) => (
                                     <Draggable key={`image-${file.url ?? file.name}-${idx}`} draggableId={`image-${file.url ?? file.name}-${idx}`} index={idx}>
                                         {(provided, snapshot) => (
-                                            <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
-                                                <GalleryImage url={file.url ? file.url : `data:image/svg+xml;base64,${toBase64(shimmer(1280, 720))}`} name={file.name} removeFile={removeFile} />
-                                                {file.progress !== 100 && <Progress value={file.progress} />}
+                                            <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}
+                                                className={cn(snapshot.isDragging && 'shadow-[0_8px_0_0_rgba(0,0,0,0.5)]')}>
+                                                <GalleryImage
+                                                    url={file.url ? file.url : `data:image/svg+xml;base64,${toBase64(shimmer(1280, 720))}`}
+                                                    name={file.name}
+                                                    removeFile={removeFile}
+                                                    cover={idx === 0}
+                                                    progress={file.progress}
+                                                    dragging={snapshot.isDragging}
+                                                />
                                             </div>
                                         )}
                                     </Draggable>
-                                )
-                            )}
-                            {provided.placeholder}
-                        </div>
-                    )}
-                </Droppable>
-                <input type='hidden' name='files' value={JSON.stringify(filesWithProgress)} />
-            </DragDropContext>
-            : <></>}
+                                ))}
+                                {provided.placeholder}
+                            </div>
+                        )}
+                    </Droppable>
+                    <input type='hidden' name='files' value={JSON.stringify(filesWithProgress)} />
+                </DragDropContext>
+            </div>
         </div>
     )
 }
 
+/** Gallery tiles are 16:9, the shape images are shown in on creation pages */
+const TILE = 'w-48 aspect-video'
+/** Empty slots you can drop into: a light dashed outline so they read as "put something here" */
+const EMPTY_SLOT = 'border-2 border-dashed border-white/25 hover:border-white/50'
+const DRAG_ACTIVE = 'border-2 border-primary border-solid bg-primary/15 text-white'
 
-export function GalleryImage({url, name, removeFile}: {url: string, name: string, removeFile: (name: string) => void}) {
+/** Blocky progress bar along the bottom of a slot */
+function UploadBar({ value }: { value: number }) {
+    return (
+        <div className="absolute inset-x-0 bottom-0 h-2 bg-black/70 border-t-2 border-gray-950" role="progressbar" aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-full bg-primary transition-[width]" style={{ width: `${value}%` }} />
+        </div>
+    )
+}
+
+export function GalleryImage({url, name, removeFile, cover, progress = 100, dragging}: {url: string, name: string, removeFile: (name: string) => void, cover?: boolean, progress?: number, dragging?: boolean}) {
     const t = useTranslations()
+    const uploading = progress !== 100
 
     return (
-        <div className="max-w-[300px] h-[150px] w-fit min-w-[150px] relative group">
-            <Image className="object-cover hover:opacity-50 max-w-[300px] h-[150px] w-fit" src={url} width={150} height={150} alt={`${url.substring(url.lastIndexOf('/') + 1)}`}></Image>
-            <Button type="button" className="absolute top-2 right-2 flex md:hidden md:group-hover:flex md:group-focus-within:flex" variant="destructive" size="icon" aria-label={t('Components.Dropzone.remove', {name: name.substring(name.lastIndexOf('/') + 1)})} onClick={() => removeFile(name)}><X className='w-4 h-4'/></Button>
+        <div className={cn(TILE, 'group relative overflow-hidden cursor-grab active:cursor-grabbing', (cover || dragging) && 'border-primary border-2')}>
+            <Image className={cn("w-full h-full object-cover", uploading && 'opacity-40')} src={url} width={384} height={216} alt={`${url.substring(url.lastIndexOf('/') + 1)}`} />
+            {cover && <span className="absolute top-1.5 left-1.5 bg-primary text-white px-1.5 py-px text-[10px] font-extrabold uppercase tracking-wider">{t('Components.Dropzone.cover')}</span>}
+            {!uploading && (
+                <button type="button"
+                    className="absolute top-1.5 right-1.5 grid place-items-center w-7 h-7 bg-black/70 border-2 border-gray-950 hover:bg-red-600 cursor-pointer flex md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+                    aria-label={t('Components.Dropzone.remove', {name: name.substring(name.lastIndexOf('/') + 1)})}
+                    onClick={() => removeFile(name)}>
+                    <X className='w-4 h-4'/>
+                </button>
+            )}
+            {uploading && <UploadBar value={progress} />}
         </div>
     )
 }
