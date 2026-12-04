@@ -42,7 +42,9 @@ const nextConfig = {
   ],
   env: {
     DATA_URL: 'https://api2.mccreations.net',
-    LOGGING_URL: 'https://api2.mccreations.net/bamboo/v1'
+    LOGGING_URL: 'https://api2.mccreations.net/bamboo/v1',
+    // Public by design: KLIPY requires GIF requests to come from the browser (see app/api/gifs.ts)
+    KLIPY_API_KEY: process.env.KLIPY_API_KEY,
   },
   images: {
     unoptimized: true,

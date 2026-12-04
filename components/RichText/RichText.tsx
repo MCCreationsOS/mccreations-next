@@ -32,6 +32,7 @@ export interface EnabledTools {
   link?: boolean;
   image?: boolean;
   spoiler?: boolean;
+  gif?: boolean;
 }
 
 const theme = {
