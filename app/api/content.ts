@@ -276,7 +276,7 @@ export async function downloadCreation(slug: string, collectionName: CollectionN
     }
 }
 
-export async function createNewContent(title: string, type: string, summary: string, token?: string | null) {
+export async function createNewContent(title: string, type: string, summary: string, token?: string | null, extendedToken?: boolean) {
     try {
         let res = await fetch(`${process.env.DATA_URL}/creations/upload`, {
             method: 'POST',
@@ -287,7 +287,8 @@ export async function createNewContent(title: string, type: string, summary: str
             body: JSON.stringify({
                 title: title,
                 type: type,
-                shortDescription: summary
+                shortDescription: summary,
+                extendedToken: extendedToken
             })
         })
         let b = await res.json();

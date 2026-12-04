@@ -135,7 +135,10 @@
                 "missing_short_description": "No short description provided",
                 "title_too_short": "Title must be at least 3 characters long",
                 "short_description_too_short": "Short description must be at least 20 characters long",
-                "short_description_too_long": "Short description must be less than 150 characters long"
+                "short_description_too_long": "Short description must be less than 150 characters long",
+                "not_logged_in": "You are not logged in.",
+                "extended_token": "Extended Editing Window",
+                "extended_token_description": "You will be able to edit this creation for 30 days using the same device. If you are on a shared device, you may want to disabled the extended editing window to prevent unauthorized access."
             },
             "Details": {
                 "title": "Details",

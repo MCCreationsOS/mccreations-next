@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { VersionManager2 } from "@/components/VersionManager/VersionManager2";
 import { useForm } from "@tanstack/react-form";
 import { CheckSquare, CheckSquare2, ChevronRight, Plus, Trash } from "lucide-react";
@@ -146,7 +147,7 @@ export function Required() {
 export function CreateBasicInfo({ handleNext }: { handleNext: () => void }) {
     // Use token to assign to logged in user, tokenOrKey to continue to update the rest of the creation
     const { token } = useToken();
-    const { token: tokenOrKey } = useTokenOrKey();
+    const { token: tokenOrKey, isToken } = useTokenOrKey();
     const [, setTempKey] = useSessionStorage<string>("temp_key", "", { serializer: (value) => value, deserializer: (value) => value });
     const [creation, setCreation] = useSessionStorage<IContentDoc>(
         "tempCreation",
@@ -158,12 +159,14 @@ export function CreateBasicInfo({ handleNext }: { handleNext: () => void }) {
             title: creation.title ?? "",
             type: creation.type ?? ContentTypes.Maps,
             shortDescription: creation.shortDescription ?? "",
+            extendedToken: true,
         },
         onSubmit: (data) => {
             onMapCreate(
                 data.value.title,
                 data.value.type as ContentTypes,
-                data.value.shortDescription
+                data.value.shortDescription,
+                data.value.extendedToken
             );
         },
         validators: {
@@ -172,7 +175,8 @@ export function CreateBasicInfo({ handleNext }: { handleNext: () => void }) {
                     ...creation,
                     title: data.value.title ?? "",
                     type: (data.value.type ?? "map") as ContentTypes,
-                    shortDescription: data.value.shortDescription
+                    shortDescription: data.value.shortDescription,
+                    extendedToken: data.value.extendedToken,
                 })
             }
         }
@@ -181,7 +185,8 @@ export function CreateBasicInfo({ handleNext }: { handleNext: () => void }) {
     const onMapCreate = (
         title?: string,
         type?: ContentTypes,
-        shortDescription?: string
+        shortDescription?: string,
+        extendedToken?: boolean
     ) => {
         if (!title) toast.error(t("Pages.Create.BasicInfo.missing_title"));
         if (!type) toast.error(t("Pages.Create.BasicInfo.missing_type"));
@@ -197,10 +202,11 @@ export function CreateBasicInfo({ handleNext }: { handleNext: () => void }) {
             slug:
                 creation.slug ??
                 encodeURIComponent(title!.toLowerCase().replace(/ /g, "-")),
+            extendedToken: extendedToken ?? false,
         });
 
         if(!creation._id) {
-            createNewContent(title!, type!, shortDescription!, token).then(
+            createNewContent(title!, type!, shortDescription!, token, extendedToken).then(
                 (result) => {
                     if ("error" in result) {
                         toast.error(result.error);
@@ -343,6 +349,18 @@ export function CreateBasicInfo({ handleNext }: { handleNext: () => void }) {
                         }
                     }}
                 />
+                {!isToken && <div>
+                    <form.Field name="extendedToken" children={(field) => (
+                        <div className="flex flex-row gap-1">
+                            <Label htmlFor="extendedToken">{t("Pages.Create.BasicInfo.extended_token")}</Label>
+                            <Switch id="extendedToken" checked={field.state.value} onCheckedChange={(checked) => {
+                                field.handleChange(checked);
+                            }} />
+                        </div>
+                    )} />
+                    <p className="text-sm text-muted-foreground">{t("Pages.Create.BasicInfo.extended_token_description")}</p>
+                    <p className="text-sm text-red-500 mt-2">{t("Pages.Create.BasicInfo.not_logged_in")}</p>
+                </div>}
                 <Button type="submit" className="w-fit">
                     <span>{t("Pages.Create.next")}</span>
                     <ChevronRight />

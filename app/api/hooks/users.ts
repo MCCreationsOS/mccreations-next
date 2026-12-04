@@ -29,9 +29,9 @@ export const useTokenOrKey = () => {
     const [tempKey, setTempKey] = useSessionStorage<string>('temp_key', '', {serializer: (value) => value, deserializer: (value) => value})
 
     if(token && token !== "") {
-        return { token, setToken }
+        return { token, setToken, isToken: true }
     } else {
-        return { token: tempKey, setToken: setTempKey }
+        return { token: tempKey, setToken: setTempKey, isToken: false }
     }
 }
 

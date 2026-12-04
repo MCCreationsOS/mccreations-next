@@ -101,6 +101,7 @@ export enum ContentTypes {
  * @_id The Object ID of the map. Not currently used, but required by MongoDB
  */
 export interface IContentDoc {
+    extendedToken?: boolean,
     comments?: IComment[],
     creators: ICreator[],
     description: string,
