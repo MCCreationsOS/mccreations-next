@@ -150,7 +150,7 @@ export function EditAbout({params}: {params: {handle: string}}) {
                     form.handleSubmit()
                 }} className="flex flex-col gap-2 w-full">
                     <form.Field name="about" children={(field) => (
-                        <RichText initialValue={user?.about} sendOnChange={(value) => {
+                        <RichText initialValue={user?.about} enabledTools={{gif: false}} sendOnChange={(value) => {
                             field.handleChange(value)
                         }}/>
                     )}/>

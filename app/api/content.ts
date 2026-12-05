@@ -263,9 +263,10 @@ export async function fetchTags(type: ContentTypes) {
     }
 }
 
-export async function downloadCreation(slug: string, collectionName: CollectionNames) {
+export async function downloadCreation(slug: string, collectionName: CollectionNames, jwt?: string) {
     try {
-        await fetch(`${process.env.DATA_URL}/creations/${collectionName.toLowerCase()}/${encodeURIComponent(slug)}/download`)
+        // Optional token: signed-in downloads count towards download badges
+        await fetch(`${process.env.DATA_URL}/creations/${collectionName.toLowerCase()}/${encodeURIComponent(slug)}/download`, jwt ? { headers: { 'Authorization': jwt } } : undefined)
         return;
     } catch (e) {
         console.error("API fetch error! `downloadCreation` Is it running?: " + e);

@@ -174,6 +174,25 @@ export interface IComment {
     kind?: CommentKind,
     /** Hide the comment body behind a click (puzzle answers, secrets) */
     spoiler?: boolean
+    /** The author's badges, added by the API to comments posted under a handle */
+    badges?: IBadge[]
+}
+
+/**
+ * A badge a user has earned. The API computes these from the user's activity stats and its badge
+ * registry (Scaffolding: src/badges/registry.ts); names and descriptions are in
+ * Components.Badges.list.<id> in the locale files.
+ */
+export interface IBadge {
+    id: string
+    /** Icon name, see BADGE_ICONS in components/Badges */
+    icon: string
+    level: number
+    maxLevel: number
+    /** The stat the badge counts, e.g. comments posted */
+    value: number
+    /** What the next level needs; missing at max level */
+    next?: number
 }
 
 export const COMMENT_KINDS = ["chat", "moment", "help", "bug", "idea"] as const
@@ -233,6 +252,7 @@ export interface IUser {
     followers?: string[],
     following?: string[],
     customCSS?: string
+    badges?: IBadge[]
 }
 
 export interface CreatorSettings {

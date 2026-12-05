@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { useCreator, useUser } from '@/app/api/hooks/users';
 import { CreatorAvatar } from '@/app/[locale]/create/formElements';
 import SubscribeButton from '../ui/client_buttons/SubscribeButton';
+import { Badges } from '../Badges/Badges';
 
 /**
  * A card that displays a creator's logo and username
@@ -23,6 +24,7 @@ export default function CreatorCard({creator}: {creator: ICreator}) {
                         {c.username}
                     </div>
                 </Link>
+                <Badges badges={c.badges} max={3} />
                 {user && <SubscribeButton handle={c.handle} size="sm" />}
             </div>
         )

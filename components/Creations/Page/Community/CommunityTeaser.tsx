@@ -6,6 +6,7 @@ import { useComments } from "@/app/api/hooks/comments"
 import { CollectionNames, IContentDoc, SortOptions } from "@/app/api/types"
 import { cn } from "@/lib/utils"
 import { McAvatar, WELL, useTimeAgo } from "./styles"
+import { Badges } from "@/components/Badges/Badges"
 import { plainText } from "./utils"
 
 export default function CommunityTeaser({ creation, collection }: { creation: IContentDoc, collection: CollectionNames }) {
@@ -27,6 +28,7 @@ export default function CommunityTeaser({ creation, collection }: { creation: IC
                     <div className="flex items-center gap-2">
                         <McAvatar name={latest.username} handle={latest.handle} size={24} />
                         <span className="font-bold text-sm truncate">{latest.username}</span>
+                        <Badges badges={latest.badges} handle={latest.handle} max={2} />
                         <span className="text-xs text-muted-foreground shrink-0">{ago(latest.date)}</span>
                     </div>
                     <p className="text-sm mt-1.5 line-clamp-2 break-words">{latest.spoiler ? t('spoiler_reveal') : plainText(latest.comment)}</p>

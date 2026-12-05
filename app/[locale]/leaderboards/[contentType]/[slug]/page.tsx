@@ -7,6 +7,7 @@ import { getFormatter, getTranslations } from "next-intl/server"
 import DownloadButton from "@/components/ui/client_buttons/DownloadButton"
 import Rating from "@/components/Creations/Page/Rating"
 import { ContentTypes } from "@/app/api/types"
+import { Badges } from "@/components/Badges/Badges"
 
 export default async function Page(props: {params: Promise<{locale: string, contentType: ContentTypes, slug: string}>}) {
     const params = await props.params;
@@ -103,7 +104,7 @@ export default async function Page(props: {params: Promise<{locale: string, cont
                                 }).map((entry, index) => (
                                 <tr key={`${entry.username}-${entry.date}-${index}`}>
                                     <td className={styles.leaderboard_table_data}>{index + 1}</td>
-                                    <td className={styles.leaderboard_table_data}>{entry.username}</td>
+                                    <td className={styles.leaderboard_table_data}><span className="inline-flex items-center gap-1.5">{entry.username}{entry.handle && <Badges handle={entry.handle} max={2} />}</span></td>
                                     <td className={styles.leaderboard_table_data}>{entry.score_type === "time" ? formatTime(entry.score) : entry.score}</td>
                                     <td className={styles.leaderboard_table_data}>{formatter.dateTime(new Date(entry.date), {
                                         timeStyle: "short",

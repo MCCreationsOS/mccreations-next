@@ -15,6 +15,7 @@ import { COMMENT_KINDS, CollectionNames, CommentKind, IComment, IContentDoc, Sor
 import { cn } from "@/lib/utils"
 import { BLOCK, BlueStars, Chip, KIND_STYLE, KindChip, Label, LikeButton, McAvatar, McSpoiler, PANEL, WELL, useTimeAgo } from "./styles"
 import { creatorHandles, firstImage, isCreator, plainText } from "./utils"
+import { Badges } from "@/components/Badges/Badges"
 import { watermarkKlipyGifs } from "@/app/api/gifs"
 
 type Tab = "discussion" | "moments" | "help" | "feedback"
@@ -187,6 +188,7 @@ function MomentGrid({ comments, handles }: { comments: IComment[], handles: stri
                             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                                 <McAvatar name={m.username} handle={m.handle} size={24} creator={isCreator(m, handles)} />
                                 <span className="font-bold">{m.username}</span>
+                                <Badges badges={m.badges} handle={m.handle} max={2} />
                                 <span className="text-xs text-muted-foreground">{ago(m.date)}</span>
                             </div>
                             {text && (m.spoiler && !image ? <McSpoiler><p>{text}</p></McSpoiler> : <p className="line-clamp-4">{text}</p>)}
@@ -228,6 +230,7 @@ export function Thread({ comment: c, handles, onChanged, allowInteraction = true
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="font-bold">{c.username}</span>
+                        <Badges badges={c.badges} handle={c.handle} />
                         {isCreator(c, handles) && <Label tone="blue">{t('creator')}</Label>}
                         {!c.handle && <span className="text-xs text-muted-foreground">({t('guest')})</span>}
                         <span className="text-xs text-muted-foreground">{ago(c.date)}</span>
@@ -287,6 +290,7 @@ export function Thread({ comment: c, handles, onChanged, allowInteraction = true
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-1.5 flex-wrap">
                                         <span className="font-bold text-sm">{r.username}</span>
+                                        <Badges badges={r.badges} handle={r.handle} max={2} />
                                         {fromCreator && <Label tone="blue">{t('creator')}</Label>}
                                         <span className="text-xs text-muted-foreground">{ago(r.date)}</span>
                                     </div>

@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { EditAbout, EditCustomCss, EditProfileImages, EditSocialLinks } from "./creatorEdit";
 import CreatorCreationsMore from "./CreatorCreationsMore";
 import { watermarkKlipyGifs } from "@/app/api/gifs";
+import { BadgeShowcase } from "@/components/Badges/Badges";
 
 // Scope CSS to the creator's profile
 function scopeCreatorCss(css?: string) {
@@ -198,10 +199,11 @@ async function CreatorProfile({ handle, locale }: { handle: string, locale: stri
                     </div>
                 </div>
 
+
                 {creator.about && (
                     <div>
                     <h2 className="font-semibold mb-2">{t("Pages.Creator.handle.about")}</h2>
-                    <p className="text-sm whitespace-pre-line" dangerouslySetInnerHTML={{__html: watermarkKlipyGifs(creator.about)}}></p>
+                    <p className="text-sm whitespace-pre-line" dangerouslySetInnerHTML={{__html: creator.about}}></p>
                     <EditAbout params={{handle}} />
                     </div>
                 )}
@@ -226,6 +228,7 @@ async function CreatorProfile({ handle, locale }: { handle: string, locale: stri
                     <EditSocialLinks params={{handle}} />
                 </div>
                 <EditCustomCss params={{handle}} />
+                {(creator.badges?.length ?? 0) > 0 && <BadgeShowcase badges={creator.badges} />}
                 </div>
             </div>
 

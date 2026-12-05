@@ -8,12 +8,14 @@ import { convertToCollection, formatQueryOptions } from "./content";
  * on the database since we know we have it here.
  * @returns The new rating of the map
  */
-export async function postRating(rating: number, map: IContentDoc) {
+export async function postRating(rating: number, map: IContentDoc, jwt?: string) {
     try {
         let response = await fetch(`${process.env.DATA_URL}/rate`, {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json',
+                // Optional: signed-in ratings count towards the Critic badge
+                ...(jwt ? { 'Authorization': jwt } : {})
             },
             body: JSON.stringify({ rating: rating, id: map._id, collection: convertToCollection(map.type) }),
             cache: 'no-store'

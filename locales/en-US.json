@@ -1201,6 +1201,65 @@
                 "add_file_description": "Add any extra files required for this creation, like resourcepacks",
                 "search_placeholder": "Start typing to search for versions..."
             }
+        },
+        "Badges": {
+            "title": "Badges",
+            "level": "Level {level}",
+            "level_of": "Level {level} of {max}",
+            "progress": "{value} / {next} to level {level}",
+            "max_level": "Max level reached",
+            "more": "+{count} more",
+            "none": "No badges yet",
+            "list": {
+                "commenter": {
+                    "name": "Commenter",
+                    "stat": "{count, plural, one {# comment} other {# comments}} posted"
+                },
+                "critic": {
+                    "name": "Critic",
+                    "stat": "{count, plural, one {# creation} other {# creations}} rated"
+                },
+                "explorer": {
+                    "name": "Explorer",
+                    "stat": "{count, plural, one {# creation} other {# creations}} downloaded"
+                },
+                "creator": {
+                    "name": "Creator",
+                    "stat": "{count, plural, one {# creation} other {# creations}} published"
+                },
+                "mapper": {
+                    "name": "Map Hopper",
+                    "stat": "{count, plural, one {# map} other {# maps}} downloaded"
+                },
+                "tinkerer": {
+                    "name": "Tinkerer",
+                    "stat": "{count, plural, one {# data pack} other {# data packs}} downloaded"
+                },
+                "decorator": {
+                    "name": "Decorator",
+                    "stat": "{count, plural, one {# resource pack} other {# resource packs}} downloaded"
+                },
+                "parkour": {
+                    "name": "Parkour Runner",
+                    "stat": "{count, plural, one {# parkour map} other {# parkour maps}} downloaded"
+                },
+                "puzzler": {
+                    "name": "Puzzle Solver",
+                    "stat": "{count, plural, one {# puzzle map} other {# puzzle maps}} downloaded"
+                },
+                "adventurer": {
+                    "name": "Adventurer",
+                    "stat": "{count, plural, one {# adventure} other {# adventures}} downloaded"
+                },
+                "survivalist": {
+                    "name": "Survivalist",
+                    "stat": "{count, plural, one {# survival creation} other {# survival creations}} downloaded"
+                },
+                "horror": {
+                    "name": "Brave Soul",
+                    "stat": "{count, plural, one {# horror map} other {# horror maps}} downloaded"
+                }
+            }
         }
     },
     "brand": "MCCreations",

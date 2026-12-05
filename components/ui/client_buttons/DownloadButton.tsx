@@ -6,10 +6,12 @@ import { Button } from "../button";
 import { Download } from "lucide-react";
 import { track } from "@vercel/analytics/react";
 import { toast } from "sonner";
+import { useToken } from "@/app/api/hooks/users";
 
 export default function DownloadButton({ slug, file, contentType, className }: { slug: string, file: IFile, contentType: ContentTypes, className?: string }) {
     const t = useTranslations()
     const collectionName = convertToCollection(contentType)
+    const { token } = useToken()
     if (!file) return <></>
 
     const downloadButtonClicked = () => {
@@ -21,7 +23,7 @@ export default function DownloadButton({ slug, file, contentType, className }: {
         if (mainUrl) window.open(mainUrl, '_blank', 'noopener')
 
         // Counting the download doesn't need to finish before the file opens
-        downloadCreation(slug, collectionName)
+        downloadCreation(slug, collectionName, token || undefined)
 
         // Browsers only allow one popup per click, so offer any other required files as links
         const extras = (file.extraFiles ?? []).filter((extra) => extra.required && extra.url)

@@ -17,7 +17,10 @@ const IDS = ["one", "two", "three", "four", "five"]
 export async function submitRating(value: number, creation: IContentDoc): Promise<number | "already_rated" | "error"> {
     const cookieName = "RATED_" + creation._id
     if (await getCookie(cookieName)) return "already_rated"
-    const newRating = await postRating(value, creation)
+    // Signed-in ratings count towards the Critic badge (useToken stores the raw JWT under "jwt")
+    let jwt: string | undefined
+    try { jwt = localStorage.getItem("jwt") || undefined } catch { /* storage unavailable */ }
+    const newRating = await postRating(value, creation, jwt)
     if (newRating === undefined || Number.isNaN(newRating)) return "error"
     await setCookie(cookieName, "true")
     return newRating
