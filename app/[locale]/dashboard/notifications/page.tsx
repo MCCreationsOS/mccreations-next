@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import PageNavigator from "@/components/Creations/Search/Navigator";
 import { INotification } from "@/app/api/types";
 import { Link, useRouter } from "@/i18n/navigation";
+import { BadgeTile, useBadgeText } from "@/components/Badges/Badges";
+import { badgeFromNotification } from "@/components/Badges/BadgeWatcher";
 
 // Fix old notifications
 function fixLegacyLink(link: string) {
@@ -59,13 +61,20 @@ export default function Notifications() {
 
 function Notification({notification, onRead} : {notification : INotification, onRead: (id: string) => void}) {
     const t = useTranslations()
+    const {name} = useBadgeText()
+    const badge = badgeFromNotification(notification)
+    // Badge notifications carry the English name for push and email; show this locale's instead
+    const text = (value: INotification['title']) => typeof value === 'string'
+        ? value
+        : t(value.key, badge ? {...value.options, name: name(badge)} : value.options)
 
     return <Link href={fixLegacyLink(notification.link)} className="bg-secondary hover:bg-white/10 small-button-shadow relative border-2 border-black" onClick={() => onRead(notification._id + "")}>
         <div className="p-3 flex flex-row gap-4 items-center">
             <div className={`w-2 h-2 ml-2 bg-red-500 ${notification.read ? 'invisible' : ''}`} aria-hidden="true"></div>
+            {badge && <BadgeTile badge={badge} size="lg" />}
             <div className="flex flex-col gap-1">
-                <p className="text-sm font-bold">{(typeof notification.title === 'string') ? notification.title : t(notification.title.key, notification.title.options)}</p>
-                <p className="text-sm">{(typeof notification.body === 'string') ? notification.body : t(notification.body.key, notification.body.options)}</p>
+                <p className="text-sm font-bold">{text(notification.title)}</p>
+                <p className="text-sm">{text(notification.body)}</p>
             </div>
         </div>
     </Link>

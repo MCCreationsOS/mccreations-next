@@ -10,6 +10,7 @@ import { getLocale, getMessages, getTranslations, setRequestLocale } from 'next-
 import '@/app/globals.css'
 import Menu from '@/components/Menu/Navbar'
 import ServiceWorkerManager from '@/components/ServiceWorkerManager'
+import BadgeWatcher from '@/components/Badges/BadgeWatcher'
 import { Toaster } from '@/components/ui/sonner'
 import { routing } from '@/i18n/routing'
 
@@ -86,6 +87,7 @@ export default async function RootLayout(props: { params: Promise<{ locale: stri
           <Toaster />
           <Analytics />
           <ServiceWorkerManager />
+          <BadgeWatcher />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -195,6 +195,25 @@ export interface IBadge {
     next?: number
 }
 
+/** One badge in the API's registry (GET /badges), whether or not anyone has it */
+export interface IBadgeDefinition {
+    id: string
+    icon: string
+    maxLevel: number
+    /** What each level needs; index 0 = level 1 */
+    thresholds: number[]
+    /** Share of members (0-1) holding each level or higher; empty if the API couldn't count */
+    rarity: number[]
+}
+
+export interface IBadgeCatalog {
+    /** Members with any activity, the base for `rarity` */
+    members: number
+    badges: IBadgeDefinition[]
+    /** Signed in only: the caller's progress on every badge, level 0 for ones not earned yet */
+    progress?: IBadge[]
+}
+
 export const COMMENT_KINDS = ["chat", "moment", "help", "bug", "idea"] as const
 export type CommentKind = typeof COMMENT_KINDS[number]
 
@@ -262,11 +281,13 @@ export interface CreatorSettings {
         reply: NotificationOption,
         follow: NotificationOption,
         rating: NotificationOption,
-        translation: NotificationOption
+        translation: NotificationOption,
+        /** Missing on settings saved before badge notifications existed */
+        badge?: NotificationOption
     }
 }
 
-export type NotificationType = "comment" | "like" | "reply" | "follow" | "rating" | "translation"
+export type NotificationType = "comment" | "like" | "reply" | "follow" | "rating" | "translation" | "badge"
 
 export interface INotification {
     _id?: string,

@@ -8,6 +8,18 @@
     "comment": "{count, plural, =0 {Comments} =1 {Comment} other {Comments}}",
     "notification": "{count, plural, =0 {Notifications} =1 {Notification} other {Notifications}}",
     "download": "Download",
+    "Account": {
+        "Notifications": {
+            "NewComment": {
+                "title": "New Comment",
+                "body": "New comment on {title} by {username}."
+            },
+            "NewRating": {
+                "title": "New Rating",
+                "body": "New {rating} star rating on {content_type}"
+            }
+        }
+    },
     "Pages": {
         "Auth": {
             "OAuth_Handler": {
@@ -582,7 +594,8 @@
                 "follow": "Following Posts",
                 "saved": "Notification settings saved",
                 "save_error": "Couldn't save your notification settings",
-                "push_error": "Couldn't turn on push notifications for this device"
+                "push_error": "Couldn't turn on push notifications for this device",
+                "badge": "New Badges"
             },
             "title": "Settings",
             "account_menu_item": "Account",
@@ -1213,52 +1226,117 @@
             "list": {
                 "commenter": {
                     "name": "Commenter",
-                    "stat": "{count, plural, one {# comment} other {# comments}} posted"
+                    "stat": "{count, plural, one {# comment} other {# comments}} posted",
+                    "hint": "Comment on creations"
                 },
                 "critic": {
                     "name": "Critic",
-                    "stat": "{count, plural, one {# creation} other {# creations}} rated"
+                    "stat": "{count, plural, one {# creation} other {# creations}} rated",
+                    "hint": "Rate creations"
                 },
                 "explorer": {
                     "name": "Explorer",
-                    "stat": "{count, plural, one {# creation} other {# creations}} downloaded"
+                    "stat": "{count, plural, one {# creation} other {# creations}} downloaded",
+                    "hint": "Download any creation"
                 },
                 "creator": {
                     "name": "Creator",
-                    "stat": "{count, plural, one {# creation} other {# creations}} published"
+                    "stat": "{count, plural, one {# creation} other {# creations}} published",
+                    "hint": "Publish your own creations"
                 },
                 "mapper": {
                     "name": "Map Hopper",
-                    "stat": "{count, plural, one {# map} other {# maps}} downloaded"
+                    "stat": "{count, plural, one {# map} other {# maps}} downloaded",
+                    "hint": "Download maps"
                 },
                 "tinkerer": {
                     "name": "Tinkerer",
-                    "stat": "{count, plural, one {# data pack} other {# data packs}} downloaded"
+                    "stat": "{count, plural, one {# data pack} other {# data packs}} downloaded",
+                    "hint": "Download data packs"
                 },
                 "decorator": {
                     "name": "Decorator",
-                    "stat": "{count, plural, one {# resource pack} other {# resource packs}} downloaded"
+                    "stat": "{count, plural, one {# resource pack} other {# resource packs}} downloaded",
+                    "hint": "Download resource packs"
                 },
                 "parkour": {
                     "name": "Parkour Runner",
-                    "stat": "{count, plural, one {# parkour map} other {# parkour maps}} downloaded"
+                    "stat": "{count, plural, one {# parkour map} other {# parkour maps}} downloaded",
+                    "hint": "Download parkour maps"
                 },
                 "puzzler": {
                     "name": "Puzzle Solver",
-                    "stat": "{count, plural, one {# puzzle map} other {# puzzle maps}} downloaded"
+                    "stat": "{count, plural, one {# puzzle map} other {# puzzle maps}} downloaded",
+                    "hint": "Download puzzle maps"
                 },
                 "adventurer": {
                     "name": "Adventurer",
-                    "stat": "{count, plural, one {# adventure} other {# adventures}} downloaded"
+                    "stat": "{count, plural, one {# adventure} other {# adventures}} downloaded",
+                    "hint": "Download adventure maps"
                 },
                 "survivalist": {
                     "name": "Survivalist",
-                    "stat": "{count, plural, one {# survival creation} other {# survival creations}} downloaded"
+                    "stat": "{count, plural, one {# survival creation} other {# survival creations}} downloaded",
+                    "hint": "Download survival creations"
                 },
                 "horror": {
                     "name": "Brave Soul",
-                    "stat": "{count, plural, one {# horror map} other {# horror maps}} downloaded"
+                    "stat": "{count, plural, one {# horror map} other {# horror maps}} downloaded",
+                    "hint": "Download horror maps"
                 }
+            },
+            "see_all": "All badges",
+            "tiers": {
+                "locked": "Locked",
+                "copper": "Copper",
+                "iron": "Iron",
+                "gold": "Gold",
+                "diamond": "Diamond",
+                "netherite": "Netherite"
+            },
+            "notification": {
+                "title": "New badge: {name} {roman}",
+                "body": "You've earned {name} {roman}. See what's next on your badges page."
+            },
+            "celebration": {
+                "unlocked": "Badge unlocked",
+                "level_up": "Level up",
+                "tier": "You've reached the {tier} tier.",
+                "next": "{remaining} more for {tier} ({level}).",
+                "maxed": "That's the highest level there is. Legendary!",
+                "see_all": "See my badges",
+                "close": "Nice!"
+            },
+            "page": {
+                "metadata_title": "Badges | MCCreations",
+                "title": "Badges",
+                "description": "Earn badges by playing, rating, commenting and creating. Each one climbs through ore tiers, from Copper all the way to Netherite.",
+                "loading": "Loading badges...",
+                "error": "Badges couldn't be loaded right now. Try again in a moment.",
+                "earned": "{earned} of {total} badges",
+                "levels": "{levels} of {total} levels unlocked",
+                "sign_in_title": "Start collecting badges",
+                "sign_in_description": "Downloads, ratings and comments only count towards badges while you're signed in.",
+                "sign_in": "Sign in",
+                "almost_there": "Almost there",
+                "get_started": "Easy first badges",
+                "remaining": "{remaining} more to reach {tier}",
+                "all_badges": "All badges ({count})",
+                "filter": "Filter badges",
+                "filters": {
+                    "all": "All",
+                    "earned": "Earned",
+                    "locked": "Not yet"
+                },
+                "none_earned": "No badges yet. Pick one from \"Easy first badges\" above to get started!",
+                "none_locked": "You've unlocked every badge. Now push them all to Netherite!",
+                "locked": "Locked",
+                "maxed": "Maxed",
+                "next_at": "{tier} at {next}",
+                "level_needs": "{tier}: {count}",
+                "rarity": "{percent} of members have {level}",
+                "rarity_title": "Share of active members holding level {level} or higher",
+                "go": "Go earn it"
             }
         }
     },

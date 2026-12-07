@@ -1,11 +1,12 @@
 'use client'
 import { useState } from "react"
 import { useTranslations } from "next-intl"
-import { Award, Cog, Compass, Footprints, Ghost, Hammer, Map as MapIcon, MessageSquare, Palette, Puzzle, Star, Swords, Tent, type LucideIcon } from "lucide-react"
+import { ArrowRight, Award, Cog, Lock, Compass, Footprints, Ghost, Hammer, Map as MapIcon, MessageSquare, Palette, Puzzle, Star, Swords, Tent, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { IBadge } from "@/app/api/types"
 import { useCreator } from "@/app/api/hooks/users"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Link } from "@/i18n/navigation"
 
 /**
  * Icons for the `icon` names in the API's badge registry (Scaffolding: src/badges/registry.ts).
@@ -26,17 +27,39 @@ export const BADGE_ICONS: Record<string, LucideIcon> = {
     "ghost": Ghost,
 }
 
-/** Ore tiers by level: copper, iron, gold, diamond, netherite */
-const TIERS = [
-    { color: "#E07C4E", bg: "rgba(224,124,78,0.18)" },
-    { color: "#D8DEE6", bg: "rgba(216,222,230,0.14)" },
-    { color: "#F5C242", bg: "rgba(245,194,66,0.18)" },
-    { color: "#4AEDD9", bg: "rgba(74,237,217,0.16)" },
-    { color: "#B07CFF", bg: "rgba(176,124,255,0.2)" },
+/**
+ * Where to go to work on each badge. Badges without one just don't get a link.
+ */
+export const BADGE_LINKS: Record<string, string> = {
+    "commenter": "/maps",
+    "critic": "/maps",
+    "explorer": "/maps",
+    "creator": "/create",
+    "mapper": "/maps",
+    "tinkerer": "/datapacks",
+    "decorator": "/resourcepacks",
+    "parkour": "/maps?includeTags=parkour",
+    "puzzler": "/maps?includeTags=puzzle",
+    "adventurer": "/maps?includeTags=adventure",
+    "survivalist": "/maps?includeTags=survival",
+    "horror": "/maps?includeTags=horror",
+}
+
+/** Ore tiers by level; `id` is the name's key in Components.Badges.tiers */
+export const TIERS = [
+    { id: "copper", color: "#E07C4E", bg: "rgba(224,124,78,0.18)" },
+    { id: "iron", color: "#D8DEE6", bg: "rgba(216,222,230,0.14)" },
+    { id: "gold", color: "#F5C242", bg: "rgba(245,194,66,0.18)" },
+    { id: "diamond", color: "#4AEDD9", bg: "rgba(74,237,217,0.16)" },
+    { id: "netherite", color: "#B07CFF", bg: "rgba(176,124,255,0.2)" },
 ]
 
-function tierFor(level: number) {
-    return TIERS[Math.min(Math.max(level, 1), TIERS.length) - 1]
+/** Not earned yet */
+const LOCKED = { id: "locked", color: "#6B7280", bg: "rgba(107,114,128,0.12)" }
+
+export function tierFor(level: number) {
+    if (level < 1) return LOCKED
+    return TIERS[Math.min(level, TIERS.length) - 1]
 }
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
@@ -48,29 +71,41 @@ const SIZES = {
     sm: { box: 18, icon: 11 },
     md: { box: 24, icon: 14 },
     lg: { box: 40, icon: 22 },
+    xl: { box: 64, icon: 36 },
+    xxl: { box: 112, icon: 64 },
 }
-type BadgeSize = keyof typeof SIZES
+export type BadgeSize = keyof typeof SIZES
 
-/** Badge name with a fallback for ids this build has no strings for yet */
-function useBadgeText() {
+/** Badge strings with fallbacks for ids this build has no strings for yet */
+export function useBadgeText() {
     const t = useTranslations('Components.Badges')
     return {
         t,
-        name: (badge: IBadge) => t.has(`list.${badge.id}.name`) ? t(`list.${badge.id}.name`) : badge.id,
-        stat: (badge: IBadge) => t.has(`list.${badge.id}.stat`) ? t(`list.${badge.id}.stat`, { count: badge.value }) : String(badge.value),
+        name: (badge: Pick<IBadge, "id">) => t.has(`list.${badge.id}.name`) ? t(`list.${badge.id}.name`) : badge.id,
+        stat: (badge: Pick<IBadge, "id" | "value">) => t.has(`list.${badge.id}.stat`) ? t(`list.${badge.id}.stat`, { count: badge.value }) : String(badge.value),
+        /** How to earn it, e.g. "Download puzzle maps" */
+        hint: (badge: Pick<IBadge, "id">) => t.has(`list.${badge.id}.hint`) ? t(`list.${badge.id}.hint`) : "",
+        tier: (level: number) => t(`tiers.${tierFor(level).id}`),
     }
 }
 
-function BadgeTile({ badge, size }: { badge: IBadge, size: BadgeSize }) {
+/** The badge art: its icon on its tier's colour, greyed out with a lock at level 0 */
+export function BadgeTile({ badge, size, className }: { badge: Pick<IBadge, "icon" | "level">, size: BadgeSize, className?: string }) {
     const Icon = BADGE_ICONS[badge.icon] ?? Award
     const tier = tierFor(badge.level)
     const { box, icon } = SIZES[size]
+    const locked = badge.level < 1
     return (
-        <span className="relative inline-grid place-items-center shrink-0 border-2 border-gray-950"
-            style={{ width: box, height: box, background: tier.bg, borderBottomColor: tier.color }}>
-            <Icon style={{ width: icon, height: icon, color: tier.color }} strokeWidth={2.5} />
-            {size !== "sm" && (
-                <span className="absolute -bottom-1.5 -right-1.5 bg-gray-950 px-0.5 text-[9px] leading-[11px] font-extrabold tabular-nums" style={{ color: tier.color }}>
+        <span className={cn("relative inline-grid place-items-center shrink-0 border-2 border-gray-950", className)}
+            style={{ width: box, height: box, background: tier.bg }}>
+            <Icon style={{ width: icon, height: icon, color: tier.color, opacity: locked ? 0.45 : 1 }} strokeWidth={2.5} />
+            {locked && size !== "sm" && (
+                <span className="absolute -bottom-1.5 -right-1.5 bg-gray-950 p-0.5 text-muted-foreground">
+                    <Lock style={{ width: Math.max(8, icon / 3), height: Math.max(8, icon / 3) }} strokeWidth={3} />
+                </span>
+            )}
+            {!locked && size !== "sm" && (
+                <span className={cn("absolute -bottom-1.5 -right-1.5 bg-gray-950 px-0.5 font-extrabold tabular-nums", size === "xxl" ? "text-base px-1.5 leading-6" : size === "xl" ? "text-xs leading-4" : "text-[9px] leading-[11px]")} style={{ color: tier.color }}>
                     {roman(badge.level)}
                 </span>
             )}
@@ -78,25 +113,37 @@ function BadgeTile({ badge, size }: { badge: IBadge, size: BadgeSize }) {
     )
 }
 
-function ProgressBar({ badge }: { badge: IBadge }) {
-    const pct = badge.next ? Math.min(100, Math.round((badge.value / badge.next) * 100)) : 100
+/**
+ * How far along the current level is, from 0 to 1. Counts from the last level's threshold when
+ * `thresholds` is known (so a fresh level starts empty), otherwise from zero.
+ */
+export function levelProgress(badge: IBadge, thresholds?: number[]) {
+    if (!badge.next) return 1
+    const from = thresholds && badge.level > 0 ? thresholds[badge.level - 1] ?? 0 : 0
+    return Math.min(1, Math.max(0, (badge.value - from) / Math.max(1, badge.next - from)))
+}
+
+export function ProgressBar({ badge, thresholds, className }: { badge: IBadge, thresholds?: number[], className?: string }) {
+    const pct = Math.round(levelProgress(badge, thresholds) * 100)
+    // Colour it as the tier being worked towards, so the bar previews what's next
+    const color = tierFor(badge.next ? badge.level + 1 : badge.level).color
     return (
-        <div className="h-2 bg-black/30 border-2 border-gray-950 box-content">
-            <div className="h-full" style={{ width: `${pct}%`, background: tierFor(badge.level).color }} />
+        <div className={cn("h-2 bg-black/30 border-2 border-gray-950 box-content", className)}>
+            <div className="h-full transition-[width] duration-700" style={{ width: `${pct}%`, background: color }} />
         </div>
     )
 }
 
 /** Name, level and progress towards the next level */
 function BadgeDetails({ badge }: { badge: IBadge }) {
-    const { t, name, stat } = useBadgeText()
+    const { t, name, stat, tier } = useBadgeText()
     return (
         <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2.5">
                 <BadgeTile badge={badge} size="md" />
                 <div className="min-w-0">
                     <p className="font-bold leading-tight">{name(badge)} {roman(badge.level)}</p>
-                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">{t('level_of', { level: badge.level, max: badge.maxLevel })}</p>
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">{tier(badge.level)} · {t('level_of', { level: badge.level, max: badge.maxLevel })}</p>
                 </div>
             </div>
             <p className="text-sm">{stat(badge)}</p>
@@ -174,11 +221,16 @@ export function Badges({ badges, handle, max = 3, size = "sm", className }: { ba
 
 /** Every badge with its progress, for profile pages */
 export function BadgeShowcase({ badges, className }: { badges?: IBadge[], className?: string }) {
-    const { t, name, stat } = useBadgeText()
+    const { t, name, stat, tier } = useBadgeText()
     const list = ranked(badges ?? [])
     return (
         <div className={className}>
-            <h2 className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground mb-2">{t('title')}</h2>
+            <div className="flex items-baseline justify-between gap-2 mb-2">
+                <h2 className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">{t('title')}</h2>
+                <Link href="/badges" className="text-xs text-muted-foreground hover:text-foreground hover:underline inline-flex items-center gap-1">
+                    {t('see_all')} <ArrowRight className="w-3 h-3" />
+                </Link>
+            </div>
             {list.length === 0
                 ? <p className="text-sm text-muted-foreground">{t('none')}</p>
                 : (
@@ -189,7 +241,7 @@ export function BadgeShowcase({ badges, className }: { badges?: IBadge[], classN
                                 <div className="min-w-0 flex-1 flex flex-col gap-1">
                                     <div className="flex items-baseline justify-between gap-2">
                                         <span className="font-bold text-sm truncate">{name(badge)} {roman(badge.level)}</span>
-                                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground whitespace-nowrap">{t('level_of', { level: badge.level, max: badge.maxLevel })}</span>
+                                        <span className="text-[10px] font-extrabold uppercase tracking-wider whitespace-nowrap" style={{ color: tierFor(badge.level).color }}>{tier(badge.level)}</span>
                                     </div>
                                     <ProgressBar badge={badge} />
                                     <span className="text-xs text-muted-foreground truncate">{stat(badge)}{badge.next ? ` · ${badge.value}/${badge.next}` : ""}</span>

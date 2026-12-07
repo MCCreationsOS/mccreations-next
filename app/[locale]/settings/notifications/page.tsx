@@ -14,7 +14,7 @@ import { toast } from "sonner"
 
 type NotificationType = keyof CreatorSettings['notifications']
 
-const DEFAULT_NOTIFICATIONS: CreatorSettings['notifications'] = { comment: "dashboard_only", like: "dashboard_only", reply: "dashboard_only", follow: "dashboard_only", rating: "dashboard_only", translation: "dashboard_only" }
+const DEFAULT_NOTIFICATIONS: CreatorSettings['notifications'] = { comment: "dashboard_only", like: "dashboard_only", reply: "dashboard_only", follow: "dashboard_only", rating: "dashboard_only", translation: "dashboard_only", badge: "dashboard_only" }
 const VAPID_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY
 const ALL_OPTIONS: NotificationOption[] = ["push_only", "push_email_daily", "push_email_weekly", "email_daily", "email_weekly", "dashboard_only", "none"]
 
@@ -101,7 +101,7 @@ export default function NotificationsPage() {
         if (value.includes("push") && !(await subscribeToPush())) return
 
         const updated = { ...notifications, [type]: value }
-        const result = await updateNotificationSettings(token, updated.comment, updated.like, updated.reply, updated.follow, updated.rating, updated.translation)
+        const result = await updateNotificationSettings(token, updated.comment, updated.like, updated.reply, updated.follow, updated.rating, updated.translation, updated.badge ?? "dashboard_only")
         if (!result.ok) {
             toast.error(t('Pages.Settings.Notifications.save_error'))
             return
@@ -117,7 +117,7 @@ export default function NotificationsPage() {
             <p>{label}</p>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="secondary"><span>{t(`Pages.Settings.Notifications.${notifications[type]}`)}</span></Button>
+                    <Button variant="secondary"><span>{t(`Pages.Settings.Notifications.${notifications[type] ?? "dashboard_only"}`)}</span></Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
                     {options.map((option) => (
@@ -136,6 +136,7 @@ export default function NotificationsPage() {
             {row("follow", t('Pages.Settings.Notifications.follow'))}
             {row("rating", t('Pages.Settings.Notifications.rating'))}
             {row("translation", t('Pages.Settings.Notifications.translation'))}
+            {row("badge", t('Pages.Settings.Notifications.badge'))}
             {pushAvailable && <InstallPrompt canSubscribe={!pushSubscription} onSubscribe={subscribeToPush} />}
         </div>
     )

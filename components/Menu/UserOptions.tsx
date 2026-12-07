@@ -3,7 +3,7 @@
 import { useEffect, useState, } from "react"
 import Image from "next/image"
 import { UserTypes } from "@/app/api/types"
-import { Bell, LogIn, LogOut, Settings, Table, User, UserPlus } from "lucide-react"
+import { Award, Bell, LogIn, LogOut, Settings, Table, User, UserPlus } from "lucide-react"
 import { useTranslations } from "next-intl";
 import { useUser, useToken } from "@/app/api/hooks/users";
 import { useIsClient } from "usehooks-ts";
@@ -98,6 +98,9 @@ export default function UserOptions() {
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                         <Link href={`/creator/${user.handle}`} className="w-full flex items-center gap-2"><User /> {t('Components.Navbar.UserOptions.profile')}</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                        <Link href="/badges" className="w-full flex items-center gap-2"><Award /> {t('Components.Badges.title')}</Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                         <Link href="/dashboard" className="w-full flex items-center gap-2"><Table /> {t("Components.Navbar.UserOptions.dashboard")}</Link>

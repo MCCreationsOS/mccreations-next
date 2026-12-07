@@ -3,7 +3,7 @@
 import { useUser } from "@/app/api/hooks/users"
 import { UserTypes } from "@/app/api/types"
 import { Link } from "@/i18n/navigation"
-import { Bell, File, Layers, Map, Package } from "lucide-react"
+import { Award, Bell, File, Layers, Map, Package } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 const linkClass = "flex flex-row gap-2 items-center py-3 md:px-5 px-2 hover:bg-white/20 hover:border-t-white/20 hover:border-b-black/20 border-2 border-transparent"
@@ -19,6 +19,7 @@ export default function DashboardNav() {
             <Link className={linkClass} href="/dashboard/datapacks"><Package /> {t('datapack', {count : 2})}</Link>
             <Link className={linkClass} href="/dashboard/resourcepacks"><Layers /> {t('resourcepack', {count : 2})}</Link>
             {user && <Link className={linkClass} href="/dashboard/notifications"><Bell /> {t('notification', {count : 2})}</Link>}
+            {user && <Link className={linkClass} href="/badges"><Award /> {t('Components.Badges.title')}</Link>}
             {/* The files list is an admin tool */}
             {user?.type === UserTypes.Admin && <Link className={linkClass} href="/dashboard/files"><File /> {t('Pages.Dashboard.Files.title')}</Link>}
         </nav>

@@ -7,6 +7,7 @@ import { Download } from "lucide-react";
 import { track } from "@vercel/analytics/react";
 import { toast } from "sonner";
 import { useToken } from "@/app/api/hooks/users";
+import { reportBadgeActivity } from "@/lib/badgeActivity";
 
 export default function DownloadButton({ slug, file, contentType, className }: { slug: string, file: IFile, contentType: ContentTypes, className?: string }) {
     const t = useTranslations()
@@ -23,7 +24,7 @@ export default function DownloadButton({ slug, file, contentType, className }: {
         if (mainUrl) window.open(mainUrl, '_blank', 'noopener')
 
         // Counting the download doesn't need to finish before the file opens
-        downloadCreation(slug, collectionName, token || undefined)
+        downloadCreation(slug, collectionName, token || undefined).then(() => { if (token) reportBadgeActivity() })
 
         // Browsers only allow one popup per click, so offer any other required files as links
         const extras = (file.extraFiles ?? []).filter((extra) => extra.required && extra.url)

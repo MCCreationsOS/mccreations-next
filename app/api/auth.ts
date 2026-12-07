@@ -138,8 +138,8 @@ export async function resetPassword(token: string, password: string) {
     }
 }
 
-export async function updateNotificationSettings(authorization: string, comment: string, like: string, reply: string, follow: string, rating: string, translation: string) {
-    return send('/user/updateSettings', 'POST', authorization, {notifications: {comment: comment, like: like, reply: reply, follow: follow, rating: rating, translation: translation}})
+export async function updateNotificationSettings(authorization: string, comment: string, like: string, reply: string, follow: string, rating: string, translation: string, badge: string) {
+    return send('/user/updateSettings', 'POST', authorization, {notifications: {comment: comment, like: like, reply: reply, follow: follow, rating: rating, translation: translation, badge: badge}})
 }
 
 export async function readNotification(authorization: string, notification: string) {

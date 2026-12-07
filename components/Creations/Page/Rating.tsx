@@ -1,6 +1,7 @@
 'use client'
 
 import { postRating } from "@/app/api/community";
+import { reportBadgeActivity } from "@/lib/badgeActivity";
 import { getCookie, setCookie } from "@/app/setCookies";
 import { IContentDoc } from "@/app/api/types";
 import { useState, useEffect } from "react";
@@ -23,6 +24,7 @@ export async function submitRating(value: number, creation: IContentDoc): Promis
     const newRating = await postRating(value, creation, jwt)
     if (newRating === undefined || Number.isNaN(newRating)) return "error"
     await setCookie(cookieName, "true")
+    if (jwt) reportBadgeActivity()
     return newRating
 }
 

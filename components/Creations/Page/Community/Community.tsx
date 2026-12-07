@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils"
 import { BLOCK, BlueStars, Chip, KIND_STYLE, KindChip, Label, LikeButton, McAvatar, McSpoiler, PANEL, WELL, useTimeAgo } from "./styles"
 import { creatorHandles, firstImage, isCreator, plainText } from "./utils"
 import { Badges } from "@/components/Badges/Badges"
+import { reportBadgeActivity } from "@/lib/badgeActivity"
 import { watermarkKlipyGifs } from "@/app/api/gifs"
 
 type Tab = "discussion" | "moments" | "help" | "feedback"
@@ -357,6 +358,7 @@ function Composer({ creation, collection, defaultKind, allowRating, onPosted }: 
         setSending(false)
         if (!created) { toast.error(tc('post_error')); return }
         toast.success(tc('posted'))
+        if (token) reportBadgeActivity()
         // Quick fix for outdated API responses
         onPosted({ ...created, kind: created.kind ?? kind, spoiler: created.spoiler ?? spoiler })
         if (rating > 0) await submitRating(rating, creation)
@@ -416,6 +418,7 @@ function ReplyComposer({ comment, onPosted, onCancel }: { comment: IComment, onP
         const reply = await postReply(comment._id!, username, html, user?.handle || '', token, spoiler)
         setSending(false)
         if (!reply) { toast.error(tc('post_error')); return }
+        if (token) reportBadgeActivity()
         onPosted({ ...reply, spoiler: reply.spoiler ?? spoiler })
     }
 
