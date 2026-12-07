@@ -1,4 +1,5 @@
 import { getCreator } from "@/app/api/community"
+import { renderVideoEmbeds } from "@/lib/videoEmbeds"
 import { CollectionNames, ContentTypes, IUser } from "@/app/api/types";
 import { Metadata, ResolvingMetadata } from "next"
 import { getTranslations } from "next-intl/server"
@@ -203,7 +204,8 @@ async function CreatorProfile({ handle, locale }: { handle: string, locale: stri
                 {creator.about && (
                     <div>
                     <h2 className="font-semibold mb-2">{t("Pages.Creator.handle.about")}</h2>
-                    <p className="text-sm whitespace-pre-line" dangerouslySetInnerHTML={{__html: creator.about}}></p>
+                    {/* A div, not a p: the about text is paragraphs (and videos) itself */}
+                    <div className="text-sm whitespace-pre-line" dangerouslySetInnerHTML={{__html: renderVideoEmbeds(creator.about)}}></div>
                     <EditAbout params={{handle}} />
                     </div>
                 )}

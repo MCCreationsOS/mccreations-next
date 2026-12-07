@@ -47,6 +47,7 @@ import Creation from "@/components/Creations/Page/Creation";
 import { useSessionStorage } from "usehooks-ts";
 import { VersionManager2 } from "@/components/VersionManager/VersionManager2";
 import { watermarkKlipyGifs } from "@/app/api/gifs";
+import { renderVideoEmbeds } from "@/lib/videoEmbeds"
 
 export default function Page(props: { params: Promise<{ contentType: ContentTypes, slug: string }> }) {
     const params = use(props.params);
@@ -274,7 +275,7 @@ export default function Page(props: { params: Promise<{ contentType: ContentType
                                                             {file.changelog && (
                                                                 <div className="flex flex-col gap-1">
                                                                     <span className="flex-1">{t("Pages.Edit.contentType.slug.General.changelog")}</span>
-                                                                    <span dangerouslySetInnerHTML={{ __html: watermarkKlipyGifs(file.changelog) }} />
+                                                                    <span dangerouslySetInnerHTML={{ __html: renderVideoEmbeds(watermarkKlipyGifs(file.changelog)) }} />
                                                                 </div>
                                                             )}
                                                             <Button variant="destructive" type="button" onClick={() => {

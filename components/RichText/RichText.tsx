@@ -15,6 +15,7 @@ import { ValidatedLinkExtension } from './LinkPlugin';
 import { ImagesExtension } from './ImagePlugin';
 import { SpoilerExtension } from './SpoilerPlugin';
 import { EmojiExtension } from './EmojiPlugin';
+import { VideoExtension } from './VideoPlugin';
 import { useTranslations } from 'next-intl';
 import { useEffect, useImperativeHandle, useRef, type JSX } from 'react';
 
@@ -35,6 +36,7 @@ export interface EnabledTools {
   spoiler?: boolean;
   gif?: boolean;
   emoji?: boolean;
+  video?: boolean;
 }
 
 const theme = {
@@ -94,6 +96,7 @@ const EditorExtension = defineExtension({
         ImagesExtension,
         SpoilerExtension,
         EmojiExtension,
+        VideoExtension,
     ],
 });
 

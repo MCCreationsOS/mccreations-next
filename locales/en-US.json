@@ -1176,7 +1176,8 @@
                 "justify_align": "Justify Align",
                 "spoiler": "Spoiler",
                 "gif": "GIF",
-                "emoji": "Emoji"
+                "emoji": "Emoji",
+                "video": "Embed video"
             },
             "Image": {
                 "url": "Image URL",
@@ -1184,7 +1185,14 @@
                 "insert": "Insert Image"
             },
             "paragraph": "Paragraph",
-            "heading": "Heading {level}"
+            "heading": "Heading {level}",
+            "Video": {
+                "placeholder": "Paste a YouTube or Vimeo link",
+                "supported": "YouTube video, Short or Vimeo link",
+                "found": "{provider} video found",
+                "invalid": "That isn't a YouTube or Vimeo video link",
+                "insert": "Embed video"
+            }
         },
         "VersionManager": {
             "title": "Files",

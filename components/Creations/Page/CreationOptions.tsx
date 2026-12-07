@@ -17,6 +17,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { watermarkKlipyGifs } from "@/app/api/gifs";
+import { renderVideoEmbeds } from "@/lib/videoEmbeds"
 
 export default function CreationOptions({creation}: {creation: IContentDoc}) {
     const {user} = useUser()
@@ -89,7 +90,7 @@ export default function CreationOptions({creation}: {creation: IContentDoc}) {
                             <Item key={file.url} variant="outline">
                                 <ItemContent>
                                     <ItemTitle>{file.contentVersion}</ItemTitle>
-                                    <ItemDescription dangerouslySetInnerHTML={{__html: watermarkKlipyGifs(file.changelog ?? '')}}></ItemDescription>
+                                    <ItemDescription dangerouslySetInnerHTML={{__html: renderVideoEmbeds(watermarkKlipyGifs(file.changelog ?? ''))}}></ItemDescription>
                                 </ItemContent>
                                 <ItemContent>
                                     <ItemDescription>{new Date(file.createdDate).toLocaleDateString(pageLocale)}</ItemDescription>

@@ -18,6 +18,7 @@ import { creatorHandles, firstImage, isCreator, plainText } from "./utils"
 import { Badges } from "@/components/Badges/Badges"
 import { reportBadgeActivity } from "@/lib/badgeActivity"
 import { watermarkKlipyGifs } from "@/app/api/gifs"
+import { renderVideoEmbeds } from "@/lib/videoEmbeds"
 
 type Tab = "discussion" | "moments" | "help" | "feedback"
 
@@ -312,7 +313,7 @@ export function Thread({ comment: c, handles, onChanged, allowInteraction = true
 
 function CommentBody({ html, small }: { html: string, small?: boolean }) {
     return <div className={cn("leading-relaxed break-words [&_img]:mt-2 [&_img]:max-w-full [&_img]:h-auto [&_img:not([width])]:max-w-md [&_img:not([width])]:w-full [&_img]:border-2 [&_img]:border-gray-950 [&_a]:text-primary [&_a]:underline", small ? "text-sm" : "text-[15px]")}
-        dangerouslySetInnerHTML={{ __html: watermarkKlipyGifs(html) }} />
+        dangerouslySetInnerHTML={{ __html: renderVideoEmbeds(watermarkKlipyGifs(html)) }} />
 }
 
 /** Shared fields and checks for new comments and replies */
@@ -425,7 +426,7 @@ function ReplyComposer({ comment, onPosted, onCancel }: { comment: IComment, onP
     return (
         <div className={cn(WELL, "p-3 flex flex-col gap-2")}>
             {nameField}
-            <RichText sendOnChange={setHtml} enabledTools={{undo: false, redo: false, list: false, style: false, color: false, fill: false, align: false, link: false}}/>
+            <RichText sendOnChange={setHtml} enabledTools={{undo: false, redo: false, list: false, style: false, color: false, fill: false, align: false, link: false, video: false}}/>
             {error && <em role="alert" className="text-red-500 text-sm">{error}</em>}
             <div className="flex items-center justify-end gap-1">
                 <SpoilerToggle on={spoiler} onChange={setSpoiler} />

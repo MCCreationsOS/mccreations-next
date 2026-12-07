@@ -239,3 +239,41 @@ img.mc-emoji {
   --epr-search-icon-color: var(--muted-foreground);
   --epr-font-family: inherit;
 }
+
+/* Video embeds in rich text (lib/videoEmbeds.ts, components/RichText/VideoPlugin.tsx) */
+.video-embed {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  margin: 0.5rem 0;
+  background: rgb(0 0 0 / 0.4);
+  border: 2px solid var(--color-gray-950, #030712);
+}
+.video-embed--portrait {
+  max-width: 315px;
+  aspect-ratio: 9 / 16;
+}
+.video-embed--center { margin-inline: auto; }
+.video-embed--right { margin-left: auto; }
+.video-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* Saved content that wasn't turned into a player (it failed validation) is just its link */
+div.video-embed:not(:has(iframe)) {
+  aspect-ratio: auto;
+  background: none;
+  border: 0;
+}
+/* In the editor: the frame around the player is what selects it, so give it room to be clicked */
+.video-embed-editor {
+  padding: 6px;
+  border: 2px dashed transparent;
+  cursor: pointer;
+}
+.video-embed-editor:hover { border-color: rgb(255 255 255 / 0.15); }
+.video-embed-editor--focus { border-color: var(--color-primary, #3b82f6); border-style: solid; }
+.video-embed-editor[style*="center"] .video-embed { margin-inline: auto; }
+.video-embed-editor[style*="right"] .video-embed { margin-left: auto; }
