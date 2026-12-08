@@ -23,7 +23,7 @@
     "Pages": {
         "Auth": {
             "OAuth_Handler": {
-                "error": "There was an error communicating with our API. Please report this with the link above",
+                "error": "There was an error communicating with our API. Please report this on our Discord server",
                 "loading": "Signing you in!",
                 "linked": "Account linked",
                 "state_mismatch": "That sign-in link has expired or wasn't started here. Please try again."
@@ -1252,8 +1252,8 @@
                     "stat": "{count, plural, one {# creation} other {# creations}} published",
                     "hint": "Publish your own creations"
                 },
-                "mapper": {
-                    "name": "Map Hopper",
+                "player": {
+                    "name": "Player",
                     "stat": "{count, plural, one {# map} other {# maps}} downloaded",
                     "hint": "Download maps"
                 },
@@ -1288,7 +1288,7 @@
                     "hint": "Download survival creations"
                 },
                 "horror": {
-                    "name": "Brave Soul",
+                    "name": "Scare Freak",
                     "stat": "{count, plural, one {# horror map} other {# horror maps}} downloaded",
                     "hint": "Download horror maps"
                 }
@@ -1318,7 +1318,7 @@
             "page": {
                 "metadata_title": "Badges | MCCreations",
                 "title": "Badges",
-                "description": "Earn badges by playing, rating, commenting and creating. Each one climbs through ore tiers, from Copper all the way to Netherite.",
+                "description": "Earn badges by playing, rating, commenting and creating.",
                 "loading": "Loading badges...",
                 "error": "Badges couldn't be loaded right now. Try again in a moment.",
                 "earned": "{earned} of {total} badges",

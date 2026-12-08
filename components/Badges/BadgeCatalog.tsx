@@ -58,7 +58,6 @@ export default function BadgeCatalog() {
         <div className="max-w-6xl w-full mx-auto px-4 py-6 flex flex-col gap-6">
             <header className="flex flex-col gap-1">
                 <h1 className="text-3xl font-bold">{t('page.title')}</h1>
-                <p className="text-muted-foreground max-w-2xl">{t('page.description')}</p>
             </header>
 
             {signedIn ? <Summary entries={entries} /> : <SignInPrompt />}
