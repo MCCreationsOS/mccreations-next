@@ -459,11 +459,15 @@ function RatingPicker({ value, onChange }: { value: number, onChange: (v: number
     }
     return (
         <div className="flex items-center gap-0.5 px-2" role="radiogroup" aria-label={t('add_rating')}>
-            {[1, 2, 3, 4, 5].map((i) => (
-                <button key={i} type="button" role="radio" aria-checked={value === i} aria-label={`${i}/5`} onClick={() => onChange(value === i ? 0 : i/5)} className="cursor-pointer">
-                    <Star className={cn("w-4 h-4", i <= value ? "fill-primary text-primary" : "text-white/30")} />
+            {[1, 2, 3, 4, 5].map((i) => {
+                // Ratings are stored 0-1 (0.2 per star), the same scale as the creation rating
+                const stars = Math.round(value * 5)
+                return (
+                <button key={i} type="button" role="radio" aria-checked={stars === i} aria-label={`${i}/5`} onClick={() => onChange(stars === i ? 0 : i/5)} className="cursor-pointer">
+                    <Star className={cn("w-4 h-4", i <= stars ? "fill-primary text-primary" : "text-white/30")} />
                 </button>
-            ))}
+                )
+            })}
         </div>
     )
 }
