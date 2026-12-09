@@ -16,6 +16,7 @@ const LANGUAGES: { locale: string, name: string }[] = [
     { locale: "ko-KR", name: "한국어" },
     { locale: "ru-RU", name: "Русский (Россия)" },
     { locale: "nl-NL", name: "Nederlands" },
+    { locale: "vi-VN", name: "Tiếng Việt" },
 ]
 
 export default function LanguageSwitcher() {

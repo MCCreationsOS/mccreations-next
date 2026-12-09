@@ -1,0 +1,941 @@
+{
+    "_id": "68a1333b196a6c29093c6f5e",
+    "language_code": "vi-VN",
+    "Components": {
+        "AdUnits": {
+            "behind_text": "Quảng cáo giúp MCCreations tiếp tục tạo ra những điều tuyệt vời! Vui lòng cân nhắc tắt trình chặn quảng cáo cho trang web này :)"
+        },
+        "Creations": {
+            "Cards": {
+                "by": "bởi {creator}",
+                "by_joiner": ", ",
+                "logo_alt_text": "Logo của {title}, một {type} Minecraft cho phiên bản {minecraft_version} bởi {creator} trên MCCreations"
+            },
+            "Page": {
+                "Comments": {
+                    "comment_placeholder": "Bình luận",
+                    "comment_required": "Yêu cầu bình luận",
+                    "comment_too_short": "Bình luận phải có ít nhất 10 ký tự",
+                    "delete": "Xóa bình luận",
+                    "deleted": "Xóa bình luận thành công",
+                    "permalink": "Sao chép liên kết bình luận",
+                    "permalink_copied": "Đã sao chép liên kết bình luận vào bộ nhớ tạm",
+                    "rating_out_of_range": "Đánh giá phải từ 0 đến 5",
+                    "replies": "{count, plural, =0 {Chưa có phản hồi} =1 {1 phản hồi} other {# phản hồi}}",
+                    "reply": "Trả lời",
+                    "send": "Gửi",
+                    "show_more": "Hiện thêm {showMore}",
+                    "username_placeholder": "Tên người dùng",
+                    "username_required": "Yêu cầu tên người dùng",
+                    "username_too_short": "Tên người dùng phải có ít nhất 3 ký tự"
+                },
+                "CreationOptions": {
+                    "button": "Tùy chọn",
+                    "cancel": "Hủy",
+                    "description": "Mô tả",
+                    "edit": "Chỉnh sửa",
+                    "language": "Ngôn ngữ",
+                    "languagePlaceholder": "Chọn một ngôn ngữ",
+                    "shortDescription": "Mô tả ngắn",
+                    "submit": "Gửi",
+                    "title": "Tiêu đề",
+                    "translate": "Dịch",
+                    "translateDescription": "Dịch tác phẩm này sang ngôn ngữ khác."
+                },
+                "images_alt": "Hình ảnh {index} trên {total} của {title}",
+                "logo_alt": "Logo của {title}, một {type} Minecraft",
+                "not_found": "Không tìm thấy {content_type}",
+                "not_found_description": "{content_type} này không tồn tại trên MCCreations",
+                "Rating": {
+                    "1": "1 Sao",
+                    "2": "2 Sao",
+                    "3": "3 Sao",
+                    "4": "4 Sao",
+                    "5": "5 Sao"
+                },
+                "recommended_creations": "Các tác phẩm {tag} khác",
+                "Sidebar": {
+                    "created_date": "Ngày tạo",
+                    "downloads": "Lượt tải",
+                    "updated_date": "Ngày cập nhật"
+                }
+            },
+            "Search": {
+                "clear_filters": "Xóa bộ lọc",
+                "Headers": {
+                    "datapack": {
+                        "blurb": "Tìm các công cụ, thử thách và nhiều thứ khác cho cuộc phiêu lưu Minecraft của bạn!",
+                        "description": "Các gói dữ liệu Minecraft về cơ bản là các bản mod cho Minecraft gốc. Chúng nâng cao lối chơi bằng cách thêm các tính năng, cơ chế và trải nghiệm mới. Chúng có thể thay đổi trò chơi với các thử thách, nhiệm vụ mới và thậm chí cả các chế độ chơi hoàn toàn mới. Kể từ khi được giới thiệu, các gói dữ liệu đã trở thành một công cụ yêu thích của những người sáng tạo, cho phép cộng đồng đổi mới và mở rộng các khả năng của Minecraft, nuôi dưỡng một hệ sinh thái sáng tạo và hợp tác phong phú.",
+                        "title": "Duyệt và tìm kiếm các gói dữ liệu Minecraft"
+                    },
+                    "map": {
+                        "blurb": "Tìm những thế giới Minecraft mới và tuyệt vời cho cuộc phiêu lưu tiếp theo của bạn!",
+                        "description": "Các thế giới Minecraft là những thế giới tùy chỉnh được tạo bởi người chơi hoặc nhà phát triển nhằm mang lại những trải nghiệm độc đáo vượt xa trò chơi tiêu chuẩn. Những thế giới này có thể từ các thử thách parkour đơn giản đến các câu chuyện phiêu lưu phức tạp, các nhiệm vụ giải đố, hoặc thậm chí là tái hiện các địa điểm thực tế. Kể từ những ngày đầu của Minecraft, cộng đồng đã đón nhận việc làm thế giới như một hình thức thể hiện sáng tạo, dẫn đến một lịch sử đổi mới và hợp tác phong phú. Qua nhiều năm, các thế giới Minecraft đã trở thành một phần thiết yếu trong cộng đồng, phô diễn những khả năng vô hạn của trò chơi và nuôi dưỡng một hệ sinh thái sôi động của những người sáng tạo và người chơi.",
+                        "title": "Duyệt và tìm kiếm các thế giới Minecraft"
+                    },
+                    "resourcepack": {
+                        "blurb": "Thay đổi hoặc nâng cao diện mạo của Minecraft!",
+                        "description": "Các gói tài nguyên Minecraft là bộ sưu tập các tệp có thể tùy chỉnh giúp thay đổi hình ảnh và âm thanh của trò chơi, cho phép người chơi cá nhân hóa trải nghiệm chơi game của họ. Chúng có thể sửa đổi kết cấu, mô hình, âm nhạc và hiệu ứng âm thanh, làm thay đổi diện mạo và cảm giác của trò chơi. Kể từ khi được giới thiệu, các gói tài nguyên đã đóng một vai trò quan trọng trong cộng đồng Minecraft, cho phép những người sáng tạo thể hiện sự sáng tạo và chia sẻ tầm nhìn độc đáo của họ với những người khác. Qua nhiều năm, chúng đã trở thành nền tảng của văn hóa mod Minecraft, nuôi dưỡng một cộng đồng nghệ sĩ và người chơi sôi động, những người liên tục thúc đẩy các giới hạn của những gì có thể trong trò chơi.",
+                        "title": "Duyệt và tìm kiếm các gói tài nguyên Minecraft"
+                    }
+                },
+                "Navigator": { "next": "Tiếp", "previous": "Trước" },
+                "search": "Tìm kiếm",
+                "search_placeholder": "Tìm kiếm tiêu đề, người tạo, phiên bản, v.v.",
+                "Sort": {
+                    "creator_ascending": "Người tạo tăng dần",
+                    "creator_descending": "Người tạo giảm dần",
+                    "highest_downloads": "Tải nhiều nhất",
+                    "highest_rated": "Đánh giá cao nhất",
+                    "lowest_downloads": "Tải ít nhất",
+                    "lowest_rated": "Đánh giá thấp nhất",
+                    "newest": "Mới nhất",
+                    "oldest": "Cũ nhất",
+                    "title_ascending": "Tiêu đề tăng dần",
+                    "title_descending": "Tiêu đề giảm dần",
+                    "updated": "Cập nhật gần đây"
+                },
+                "sort_by": "Sắp xếp theo",
+                "Status": {
+                    "approved": "Đã xác minh",
+                    "featured": "Nổi bật",
+                    "unapproved": "Đã xuất bản"
+                },
+                "status": "Trạng thái",
+                "TagDropdown": {
+                    "and": "& ",
+                    "and_exclude": "và loại trừ {tag}",
+                    "any": "Bất kỳ",
+                    "exclude": "Loại trừ",
+                    "exclude_tag": "Loại trừ {tag}",
+                    "include": "Bao gồm",
+                    "include_tag": "Bao gồm {tag}"
+                },
+                "tags": "Thẻ"
+            },
+            "Tags": {
+                "1024x +": "1024x +",
+                "128x": "128x",
+                "16x": "16x",
+                "256x": "256x",
+                "32x": "32x",
+                "512x": "512x",
+                "64x": "64x",
+                "8x": "8x",
+                "adventure": "phiêu lưu",
+                "anime": "anime",
+                "blocks": "khối",
+                "bosses": "trùm",
+                "build": "xây dựng",
+                "cartoon": "hoạt hình",
+                "city": "thành phố",
+                "co-op": "co-op",
+                "cosmetic": "thẩm mỹ",
+                "crafting": "chế tạo",
+                "creative": "sáng tạo",
+                "CTM": "CTM",
+                "challenge": "thử thách",
+                "chill": "thư giãn",
+                "difficulty": "Độ khó",
+                "dropper": "dropper",
+                "easy": "dễ",
+                "elytra": "elytra",
+                "entities": "thực thể",
+                "episodic": "theo từng phần",
+                "escape": "thoát hiểm",
+                "exploration": "khám phá",
+                "faithful": "giữ trung thành",
+                "fantasy": "fantasay",
+                "finding": "tìm đồ",
+                "font": "phông chữ",
+                "funny": "hài hước",
+                "game": "trò chơi",
+                "genre": "Thể loại",
+                "GUI": "GUI",
+                "hard": "khó",
+                "hardcore": "siêu khó",
+                "horror": "kinh dị",
+                "items": "vật phẩm",
+                "language": "ngôn ngữ",
+                "length": "Thời lượng",
+                "long": "dài",
+                "magic": "ma thuật",
+                "maze": "mê cung",
+                "medieval": "trung cổ",
+                "medium": "trung bình",
+                "mobs": "sinh vật",
+                "models": "mô hình",
+                "modern": "hiện đại",
+                "multiplayer": "nhiều người chơi",
+                "music": "âm nhạc",
+                "normal": "bình thường",
+                "other": "khác",
+                "overhaul": "đại tu",
+                "park": "công viên",
+                "parkour": "parkour",
+                "player_count": "Số lượng người chơi",
+                "player_count_2": "2 người chơi",
+                "player_count_3": "3 người chơi",
+                "player_count_4+": "4+ người chơi",
+                "puzzle": "giải đố",
+                "PVE": "PvE",
+                "PVP": "PvP",
+                "qol": "cải thiện trải nghiệm",
+                "realistic": "chân thực",
+                "resolution": "Độ phân giải",
+                "RPG": "RPG",
+                "sci-fi": "sci-fi",
+                "shaders": "shader",
+                "short": "ngắn",
+                "simple": "đơn giản",
+                "singleplayer": "chơi đơn",
+                "skybox": "skybox",
+                "smooth": "mượt mà",
+                "sound": "âm thanh",
+                "subgenre": "Thể loại phụ",
+                "survival": "sinh tồn",
+                "tech": "kỹ thuật",
+                "tool": "công cụ",
+                "tools": "công cụ",
+                "tweak": "tinh chỉnh",
+                "theme": "Chủ đề",
+                "themed": "theo chủ đề",
+                "trivia": "đố vui",
+                "unfair": "bất công",
+                "utility": "tiện ích",
+                "vanilla": "nguyên bản",
+                "weapons": "vũ khí"
+            }
+        },
+        "Dropzone": {
+            "dropzone": "Thả tệp của bạn vào đây hoặc bấm để tải lên",
+            "file_too_large": "Tệp quá lớn. Vui lòng tải lên tệp nhỏ hơn {max_size}.",
+            "file_unknown": "Đã xảy ra lỗi, vui lòng thử lại.",
+            "FileTypes": {
+                "image": "hình ảnh",
+                "zip": "zip, mcworld, mcpack, mctemplate hoặc mcaddon"
+            },
+            "hovering": "Thả tệp của bạn vào đây để tải lên",
+            "invalid_file_type": "Loại tệp không hợp lệ. Vui lòng tải lên tệp {file_type}.",
+            "link": "Liên kết đến tệp",
+            "link_placeholder": "https://example.com/file.zip",
+            "or": "Hoặc...",
+            "set_link": "Đặt liên kết",
+            "uploaded": "Đã tải lên {file}",
+            "uploading": "Đang tải lên {file}"
+        },
+        "Footer": {
+            "about": "Giới thiệu",
+            "bluesky": "Bluesky",
+            "contact": "Liên hệ",
+            "copyright": "© Ben Meier/CrazyCowMM",
+            "discord": "Discord",
+            "join_community": "Tham gia cộng đồng",
+            "legal_contact": "Pháp lý và liên hệ",
+            "mojang_disclamer": "KHÔNG PHẢI SẢN PHẨM MINECRAFT CHÍNH THỨC. KHÔNG ĐƯỢC PHÊ DUYỆT BỞI HOẶC LIÊN KẾT VỚI MOJANG.",
+            "open_source": "MCCreations là <link>mã nguồn mở</link>. Hãy đóng góp ngay hôm nay!",
+            "privacy": "Chính sách bảo mật",
+            "request_data": "Yêu cầu dữ liệu",
+            "Splashes": {
+                "1": "Vươn mình ra toàn cầu!",
+                "2": "Một trang web này!",
+                "3": "Mọi thứ đang hỏng bét.",
+                "4": "Tôi là chân trang!",
+                "5": "Minecraft oách xà lách đấy chứ.",
+                "6": "Sáng tạo để chiến thắng!",
+                "7": "Có ai đọc không?",
+                "8": "Ai bánh mì kẹp không?",
+                "9": "Đóng góp trên Github nhé!",
+                "10": "Bạn có biết rằng dòng này ngẫu nhiên không?"
+            },
+            "twitter": "Twitter",
+            "updates": "Cập nhật",
+            "youtube": "Youtube"
+        },
+        "Navbar": {
+            "account": "Tài khoản",
+            "create": "Tạo",
+            "Creations": {
+                "datapacks": "Gói dữ liệu",
+                "datapacks_blurb": "Thay đổi thế giới của bạn, thêm một chút thử thách hoặc thực hiện một tinh chỉnh nhỏ.",
+                "maps": "Thế giới",
+                "maps_blurb": "Từ giải đố đến phiêu lưu hay sự hỗn loạn của nhiều người chơi.",
+                "resourcepacks": "Gói tài nguyên",
+                "resourcepacks_blurb": "Khám phá một thế giới hoàn toàn mới, hoặc chỉ thêm một vài bản nhạc mới."
+            },
+            "creations": "Tác phẩm",
+            "creators": "Người tạo",
+            "feed": "Bảng tin",
+            "home": "Trang chủ",
+            "LanguageSwitcher": {
+                "current_language": "Tiếng Việt",
+                "help_translate": "Giúp dịch thuật"
+            },
+            "toggle_menu": "Chuyển đổi bảng chọn",
+            "UserOptions": {
+                "account": "Tài khoản",
+                "admin": "Quản trị viên",
+                "dashboard": "Bảng tổng quan",
+                "notifications": "Thông báo",
+                "profile": "Hồ sơ",
+                "settings": "Thiết đặt",
+                "sign_in": "Đăng nhập",
+                "sign_out": "Đăng xuất",
+                "sign_up": "Đăng ký"
+            }
+        },
+        "RichText": {
+            "Images": {
+                "add_caption": "Thêm chú thích",
+                "insert_file": "Chèn tệp hình ảnh",
+                "insert_url": "Chèn URL hình ảnh"
+            },
+            "placeholder": "Bắt đầu nhập tại đây...",
+            "Toolbar": {
+                "bold": "Đậm",
+                "bullet_list": "Danh sách chấm đầu dòng",
+                "center_align": "Căn giữa",
+                "italic": "Nghiêng",
+                "justify_align": "Căn đều",
+                "left_align": "Căn trái",
+                "redo": "Làm lại",
+                "right_align": "Căn phải",
+                "spoiler": "Khối tiết lộ",
+                "strikethrough": "Gạch ngang",
+                "underline": "Gạch chân",
+                "undo": "Hoàn tác"
+            }
+        },
+        "VersionManager": {
+            "add_version": "Tải lên tệp",
+            "title": "Tệp",
+            "Version": {
+                "add_file": "Thêm tệp",
+                "add_file_description": "Thêm bất kỳ tệp bổ sung nào cần thiết cho tác phẩm này, chẳng hạn như gói tài nguyên",
+                "back_to_versions": "Quay lại danh sách tệp",
+                "Bedrock": "Bedrock",
+                "Bedrock_description": "Tệp này có dành cho phiên bản Bedrock không",
+                "cancel": "Hủy",
+                "delete": "Xóa",
+                "edit": "Chỉnh sửa tệp",
+                "ExtraFiles": {
+                    "file_type": "Loại tệp",
+                    "link": "Liên kết",
+                    "required": "Bắt buộc",
+                    "required_description": "Khiến tệp này được tự động tải xuống cùng với tệp chính",
+                    "upload_file": "Tải lên tệp"
+                },
+                "MainFile": { "link": "Liên kết tệp chính" },
+                "minecraft_version": "Phiên bản Minecraft",
+                "save": "Lưu tệp",
+                "version_number": "Số phiên bản"
+            }
+        }
+    },
+    "Pages": {
+        "Auth": {
+            "OAuth_Handler": {
+                "error": "Đã xảy ra lỗi khi giao tiếp với API của chúng tôi. Vui lòng báo cáo vấn đề này bằng liên kết ở trên",
+                "loading": "Đang đăng nhập cho bạn!"
+            }
+        },
+        "Comments": { "_id": { "loading": "Đang tải bình luận..." } },
+        "Content": {
+            "content_type": {
+                "criteria": {
+                    "blurb": "Tìm các {content_type} Minecraft mới và tuyệt vời cho cuộc phiêu lưu tiếp theo của bạn!",
+                    "description": "{content_type} Minecraft là các thế giới tùy chỉnh được tạo bởi người chơi hoặc nhà phát triển nhằm mang lại những trải nghiệm độc đáo vượt xa trò chơi tiêu chuẩn. Những {content_type} này có thể từ các thử thách parkour đơn giản đến các câu chuyện phiêu lưu phức tạp, các nhiệm vụ giải đố, hoặc thậm chí là tái hiện các địa điểm thực tế. Kể từ những ngày đầu của Minecraft, cộng đồng đã đón nhận việc tạo {content_type} như một hình thức thể hiện sáng tạo, dẫn đến một lịch sử đổi mới và hợp tác phong phú. Qua nhiều năm, {content_type} Minecraft đã trở thành một phần thiết yếu trong cộng đồng, phô diễn những khả năng vô hạn của trò chơi và nuôi dưỡng một hệ sinh thái sôi động của những người sáng tạo và người chơi.",
+                    "Keywords": {
+                        "games": "trò chơi",
+                        "gaming": "chơi game",
+                        "minecraft": "Minecraft",
+                        "minecraft_creations": "tác phẩm Minecraft",
+                        "minecraft_map": "thế giới Minecraft",
+                        "minecraft_version": "Minecraft {minecraft_version}"
+                    },
+                    "title": "Duyệt và tìm kiếm {content_type} Minecraft"
+                }
+            }
+        },
+        "Create": {
+            "BasicInfo": {
+                "missing_short_description": "Chưa cung cấp mô tả ngắn",
+                "missing_title": "Chưa cung cấp tiêu đề",
+                "missing_type": "Chưa cung cấp loại",
+                "short_description": "Mô tả ngắn",
+                "short_description_too_long": "Mô tả ngắn phải ít hơn 100 ký tự",
+                "short_description_too_short": "Mô tả ngắn phải dài ít nhất 20 ký tự",
+                "title": "Thông tin cơ bản",
+                "title_input": "Tiêu đề",
+                "title_too_short": "Tiêu đề phải dài ít nhất 3 ký tự",
+                "type": "Loại"
+            },
+            "Details": {
+                "creator_too_short": "Phải có ít nhất 1 nhà sáng tạo",
+                "CreatorInput": {
+                    "add": "Thêm nhà sáng tạo",
+                    "handle": "Tên định danh",
+                    "username": "Tên người dùng"
+                },
+                "creators": "Nhà sáng tạo",
+                "description": "Mô tả",
+                "description_too_short": "Mô tả phải dài ít nhất 10 ký tự",
+                "invalid_video_url": "URL video không hợp lệ",
+                "missing_creators": "Chưa cung cấp nhà sáng tạo",
+                "missing_description": "Chưa cung cấp mô tả",
+                "missing_slug": "Chưa cung cấp slug",
+                "missing_tags": "Chưa cung cấp thẻ",
+                "saved": "Đã lưu chi tiết thành công",
+                "slug": "Slug",
+                "slug_invalid_characters": "Slug chỉ có thể bao gồm chữ cái, số và _",
+                "slug_too_long": "Slug phải ít hơn 50 ký tự",
+                "slug_too_short": "Slug phải dài ít nhất 5 ký tự",
+                "TagInput": {
+                    "placeholder": "Bắt đầu nhập để tìm kiếm thẻ..."
+                },
+                "tags": "Thẻ",
+                "tags_too_short": "Phải có ít nhất 1 thẻ",
+                "title": "Chi tiết",
+                "video_url": "URL video"
+            },
+            "Files": { "saved": "Đã lưu tệp thành công", "title": "Tệp" },
+            "finish": "Hoàn tất",
+            "Images": {
+                "saved": "Đã lưu hình ảnh thành công",
+                "title": "Hình ảnh"
+            },
+            "Import": {
+                "downloading": "Đang tải tác phẩm từ {host}",
+                "link_description": "Liên kết đến tác phẩm bạn muốn nhập. Đây có thể là liên kết đến trang Planet Minecraft hoặc trang Modrinth.",
+                "link_label": "Liên kết",
+                "link_placeholder": "Liên kết để nhập từ đó",
+                "MinecraftMaps": "Nhập từ Minecraft Maps",
+                "missing_link": "Chưa cung cấp liên kết",
+                "Modrinth": "Nhập từ Modrinth",
+                "PMC": "Nhập từ Planet Minecraft",
+                "preroll": "Đang chờ quảng cáo chạy...",
+                "title": "Nhập",
+                "unknown": "Nhập từ máy chủ không xác định"
+            },
+            "next": "Tiếp",
+            "save": "Lưu"
+        },
+        "Creator": {
+            "handle": {
+                "about": "Giới thiệu",
+                "banner": "Biểu ngữ của {username}",
+                "CreatorEdit": {
+                    "EditAbout": {
+                        "cancel": "Hủy",
+                        "save": "Lưu",
+                        "title": "Chỉnh sửa giới thiệu"
+                    },
+                    "EditCustomCss": {
+                        "cancel": "Hủy",
+                        "save": "Lưu",
+                        "title": "Chỉnh sửa CSS tùy chỉnh"
+                    },
+                    "EditProfileImages": {
+                        "banner": "Biểu ngữ",
+                        "button": "Chỉnh sửa",
+                        "cancel": "Hủy",
+                        "icon": "Biểu tượng",
+                        "save": "Lưu",
+                        "title": "Chỉnh sửa hình ảnh hồ sơ"
+                    },
+                    "EditSocialLinks": {
+                        "add": "Thêm liên kết mạng xã hội",
+                        "cancel": "Hủy",
+                        "remove": "Gỡ bỏ",
+                        "save": "Lưu",
+                        "title": "Chỉnh sửa liên kết mạng xã hội"
+                    }
+                },
+                "follow": "Theo dõi",
+                "followers": "{count, plural, =0 {Không có người theo dõi} =1 {1 người theo dõi} other {# người theo dõi}}",
+                "icon": "Biểu tượng của {username}",
+                "Metadata": {
+                    "description": "Xem các thế giới, gói dữ liệu và gói tài nguyên Minecraft của {username}. Duyệt bộ sưu tập và tải xuống các tác phẩm của họ.",
+                    "description_not_found": "Không thể tìm thấy nhà sáng tạo được yêu cầu.",
+                    "Keywords": {
+                        "games": "trò chơi",
+                        "gaming": "chơi game",
+                        "minecraft": "Minecraft",
+                        "minecraft_creations": "tác phẩm Minecraft",
+                        "minecraft_datapack": "gói dữ liệu Minecraft",
+                        "minecraft_map": "thế giới Minecraft",
+                        "minecraft_resourcepack": "gói tài nguyên Minecraft"
+                    },
+                    "title": "{username} - nhà sáng tạo Minecraft",
+                    "title_not_found": "Không tìm thấy nhà sáng tạo"
+                },
+                "no_creations": "Nhà sáng tạo này chưa xuất bản {content_type} nào.",
+                "unfollow": "Bỏ theo dõi"
+            }
+        },
+        "Dashboard": {
+            "actions": "Hành động",
+            "comments": "Bình luận",
+            "created_date": "Ngày tạo",
+            "delete": "Xóa",
+            "delete_creation": "Nhấp một lần nữa để xóa tác phẩm này. Hành động này là vĩnh viễn!",
+            "downloads": "Lượt tải",
+            "edit": "Chỉnh sửa",
+            "info": "Thông tin",
+            "loading": "Đang tải...",
+            "Notifications": {
+                "no_notifications": "Chưa có thông báo nào!",
+                "read_all": "Đánh dấu tất cả là đã đọc"
+            },
+            "rating": "Đánh giá",
+            "status": "Trạng thái",
+            "title": "Bảng tổng quan",
+            "updated_date": "Ngày cập nhật",
+            "view": "Xem"
+        },
+        "Datapacks": {
+            "Metadata": {
+                "description": "Tải xuống các gói dữ liệu đã xác minh mới nhất trên MCCreations! Gói dữ liệu là phiên bản tương đương của mod dành cho Minecraft gốc. Chúng có thể thêm các tính năng mới, thay đổi cách chơi và nhiều hơn thế nữa!",
+                "Keywords": {
+                    "games": "trò chơi",
+                    "gaming": "chơi game",
+                    "minecraft": "Minecraft",
+                    "minecraft_but": "Minecraft nhưng",
+                    "minecraft_creations": "tác phẩm Minecraft",
+                    "minecraft_datapack": "gói dữ liệu Minecraft",
+                    "minecraft_mods": "mod Minecraft",
+                    "minecraft_survival": "Minecraft sinh tồn",
+                    "mods": "mod"
+                },
+                "title": "Tìm và tải xuống các gói dữ liệu"
+            },
+            "slug": {
+                "Metadata": {
+                    "not_found_description": "Gói dữ liệu này không tồn tại trên MCCreations",
+                    "not_found_title": "Không tìm thấy gói dữ liệu",
+                    "Tags": {
+                        "games": "trò chơi",
+                        "gaming": "chơi game",
+                        "minecraft": "Minecraft",
+                        "minecraft_but": "Minecraft nhưng",
+                        "minecraft_creations": "tác phẩm Minecraft",
+                        "minecraft_datapack": "gói dữ liệu Minecraft",
+                        "minecraft_mods": "mod Minecraft",
+                        "minecraft_survival": "Minecraft sinh tồn",
+                        "minecraft_version": "Minecraft {minecraft_version}",
+                        "mods": "mod"
+                    },
+                    "title": "{title} {content_type} bởi {creator} cho Minecraft {minecraft_version}"
+                }
+            }
+        },
+        "Edit": {
+            "contentType": {
+                "slug": {
+                    "General": {
+                        "creators": "Nhà sáng tạo",
+                        "description": "Mô tả",
+                        "files": "Tệp",
+                        "images": "Hình ảnh",
+                        "save": "Lưu",
+                        "short_description": "Mô tả ngắn",
+                        "slug": "Slug",
+                        "tab_title": "Chung",
+                        "tags": "Thẻ",
+                        "title": "Tiêu đề",
+                        "video_url": "URL video"
+                    },
+                    "Messages": {
+                        "general_saved": "Đã lưu tác phẩm thành công",
+                        "translations_saved": "Đã lưu bản dịch thành công"
+                    },
+                    "Translations": {
+                        "add_translation": "Thêm bản dịch",
+                        "approved": "Đã phê duyệt",
+                        "remove_translation": "Gỡ bỏ bản dịch",
+                        "save": "Lưu",
+                        "select_language": "Chọn một ngôn ngữ",
+                        "tab_title": "Bản dịch"
+                    },
+                    "Warnings": {
+                        "creator_too_short": {
+                            "description": "Tác phẩm phải có ít nhất 1 nhà sáng tạo",
+                            "title": "Quá ít nhà sáng tạo"
+                        },
+                        "description_too_short": {
+                            "description": "Mô tả phải dài ít nhất 10 ký tự",
+                            "title": "Mô tả quá ngắn"
+                        },
+                        "invalid_video_url": {
+                            "description": "URL video phải là một URL YouTube hợp lệ",
+                            "title": "URL video không hợp lệ"
+                        },
+                        "short_description_too_long": {
+                            "description": "Mô tả ngắn phải ít hơn 100 ký tự",
+                            "title": "Mô tả ngắn quá dài"
+                        },
+                        "short_description_too_short": {
+                            "description": "Mô tả ngắn phải dài ít nhất 3 ký tự",
+                            "title": "Mô tả ngắn quá ngắn"
+                        },
+                        "slug_invalid_characters": {
+                            "description": "Slug chỉ có thể bao gồm chữ cái, số và _",
+                            "title": "Ký tự slug không hợp lệ"
+                        },
+                        "slug_too_long": {
+                            "description": "Slug phải ít hơn 50 ký tự",
+                            "title": "Slug quá dài"
+                        },
+                        "slug_too_short": {
+                            "description": "Slug phải dài ít nhất 2 ký tự",
+                            "title": "Slug quá ngắn"
+                        },
+                        "tags_too_short": {
+                            "description": "Tác phẩm phải có ít nhất 1 thẻ",
+                            "title": "Quá ít thẻ"
+                        },
+                        "title_too_short": {
+                            "description": "Tiêu đề phải dài ít nhất 3 ký tự",
+                            "title": "Tiêu đề quá ngắn"
+                        }
+                    }
+                }
+            }
+        },
+        "Error": {
+            "description": "Có vẻ như có chút bụi đã kẹt vào mạch điện của chúng tôi! Vui lòng báo cáo vấn đề này bằng các liên kết bên dưới và thử lại sau.",
+            "report": "Báo cáo vấn đề này bằng <form>biểu mẫu này</form>, <github>qua trang Github của chúng tôi</github>, hoặc <link>tham gia Discord</link> để báo cáo tại đó.",
+            "title": "Đã xảy ra lỗi!"
+        },
+        "Feed": {
+            "not_found_description": "Đăng nhập và đăng ký theo dõi các nhà sáng tạo để xem bảng tin của bạn!",
+            "not_found_title": "Không tìm thấy bảng tin"
+        },
+        "Home": {
+            "blurb": "Các thế giới, gói dữ liệu, gói tài nguyên Minecraft và nhiều thứ khác từ cộng đồng Minecraft trên khắp thế giới!",
+            "Metadata": {
+                "description": "MCCreations là một trang web không chính thức dành cho người hâm mộ, nơi bạn có thể tìm thấy những thế giới, gói dữ liệu và gói tài nguyên Minecraft mới nhất và tuyệt vời nhất!",
+                "Keywords": {
+                    "download": "thế giới Minecraft miễn phí",
+                    "games": "trò chơi",
+                    "gaming": "chơi game",
+                    "maps": "thế giới",
+                    "minecraft": "Minecraft",
+                    "minecraft_creations": "tác phẩm Minecraft",
+                    "minecraft_games": "trò chơi Minecraft",
+                    "minecraft_map": "thế giới Minecraft",
+                    "minecraft_version": "Minecraft {minecraft_version}"
+                },
+                "title": "Những thế giới, gói dữ liệu và gói tài nguyên Minecraft tuyệt vời nhất từ cộng đồng Minecraft"
+            },
+            "recently_updated": "Hoặc, tìm thứ gì đó mới!",
+            "view_all": "Tìm kiếm cho..."
+        },
+        "Leaderboards": {
+            "contentType": {
+                "slug": {
+                    "date": "Ngày",
+                    "device": "Thiết bị",
+                    "location": "Vị trí",
+                    "not_found": "Không tìm thấy bảng xếp hạng",
+                    "player": "Người chơi",
+                    "rank": "Hạng",
+                    "score": "Điểm số",
+                    "Submit": {
+                        "submit": "Gửi",
+                        "submit_score": "Gửi điểm số của bạn",
+                        "submit_score_description": "Điểm số của bạn là {score}",
+                        "submit_time": "Gửi thời gian của bạn",
+                        "submit_time_description": "Thời gian của bạn là {hours} giờ, {minutes} phút, {seconds} giây và {ticks} tick",
+                        "username": "Tên người dùng"
+                    },
+                    "time": "Thời gian"
+                }
+            }
+        },
+        "Maps": {
+            "Metadata": {
+                "description": "Tải xuống các thế giới Minecraft đã xác minh mới nhất trên MCCreations! Các thế giới Minecraft là những thế giới tùy chỉnh được tạo bởi người chơi hoặc nhà phát triển nhằm mang lại những trải nghiệm độc đáo vượt xa trò chơi tiêu chuẩn. Những thế giới này có thể từ các thử thách parkour đơn giản đến các câu chuyện phiêu lưu phức tạp, các nhiệm vụ giải đố, hoặc thậm chí là tái hiện các địa điểm thực tế. Kể từ những ngày đầu của Minecraft, cộng đồng đã đón nhận việc tạo thế giới như một hình thức thể hiện sáng tạo, dẫn đến một lịch sử đổi mới và hợp tác phong phú. Qua nhiều năm, các thế giới Minecraft đã trở thành một phần thiết yếu trong cộng đồng, phô diễn những khả năng vô hạn của trò chơi và nuôi dưỡng một hệ sinh thái sôi động của những người sáng tạo và người chơi.",
+                "Keywords": {
+                    "download": "thế giới Minecraft miễn phí",
+                    "games": "trò chơi",
+                    "gaming": "chơi game",
+                    "maps": "thế giới",
+                    "minecraft": "Minecraft",
+                    "minecraft_adventure": "Minecraft phiêu lưu",
+                    "minecraft_creations": "tác phẩm Minecraft",
+                    "minecraft_creative": "Minecraft sáng tạo",
+                    "minecraft_games": "trò chơi Minecraft",
+                    "minecraft_map": "thế giới Minecraft",
+                    "minecraft_minigames": "minigame Minecraft",
+                    "minecraft_parkour": "Minecraft parkour",
+                    "minecraft_pvp": "Minecraft PvP",
+                    "minecraft_skyblock": "Minecraft skyblock",
+                    "minecraft_survival": "Minecraft sinh tồn",
+                    "minecraft_version": "Minecraft {minecraft_version}"
+                },
+                "title": "Tìm và tải xuống các thế giới Minecraft"
+            },
+            "slug": {
+                "Metadata": {
+                    "not_found_description": "Thế giới này không tồn tại trên MCCreations",
+                    "not_found_title": "Không tìm thấy thế giới",
+                    "Tags": {
+                        "download": "thế giới Minecraft miễn phí",
+                        "games": "trò chơi",
+                        "gaming": "chơi game",
+                        "maps": "thế giới",
+                        "minecraft": "Minecraft",
+                        "minecraft_adventure": "Minecraft phiêu lưu",
+                        "minecraft_creations": "tác phẩm Minecraft",
+                        "minecraft_creative": "Minecraft sáng tạo",
+                        "minecraft_games": "trò chơi Minecraft",
+                        "minecraft_map": "thế giới Minecraft",
+                        "minecraft_minigames": "minigame Minecraft",
+                        "minecraft_parkour": "Minecraft parkour",
+                        "minecraft_pvp": "Minecraft PvP",
+                        "minecraft_skyblock": "Minecraft skyblock",
+                        "minecraft_survival": "Minecraft sinh tồn",
+                        "minecraft_version": "Minecraft {minecraft_version}"
+                    },
+                    "title": "{title} {content_type} bởi {creator} cho Minecraft {minecraft_version}"
+                }
+            }
+        },
+        "NotFound": {
+            "button": "Đi tới trang chủ",
+            "description": "Trang bạn đang tìm kiếm không tồn tại.",
+            "title": "Trang không tìm thấy"
+        },
+        "ResetPassword": {
+            "new_password": "Mật khẩu mới",
+            "password_length": "Mật khẩu phải từ 10 ký tự trở lên",
+            "password_number": "Mật khẩu phải bao gồm ít nhất một chữ số",
+            "password_required": "Yêu cầu mật khẩu",
+            "passwords_not_same": "Mật khẩu không giống nhau",
+            "reset": "Đặt lại",
+            "retype_password": "Nhập lại mật khẩu",
+            "title": "Đặt lại mật khẩu",
+            "token_error": "Không tìm thấy mã thông báo, đang quay lại trang trước"
+        },
+        "Resourcepacks": {
+            "Metadata": {
+                "description": "Tải xuống các gói tài nguyên Minecraft đã xác minh mới nhất trên MCCreations! Các gói tài nguyên Minecraft là bộ sưu tập các tệp có thể tùy chỉnh giúp thay đổi hình ảnh và âm thanh của trò chơi, cho phép người chơi cá nhân hóa trải nghiệm chơi game của họ. Chúng có thể sửa đổi kết cấu, mô hình, âm nhạc và hiệu ứng âm thanh, làm thay đổi diện mạo và cảm giác của trò chơi. Kể từ khi được giới thiệu, các gói tài nguyên đã đóng một vai trò quan trọng trong cộng đồng Minecraft, cho phép những người sáng tạo thể hiện sự sáng tạo và chia sẻ tầm nhìn độc đáo của họ với những người khác. Qua nhiều năm, chúng đã trở thành nền tảng của văn hóa mod Minecraft, nuôi dưỡng một cộng đồng nghệ sĩ và người chơi sôi động, những người liên tục thúc đẩy các giới hạn của những gì có thể trong trò chơi.",
+                "Keywords": {
+                    "games": "trò chơi",
+                    "gaming": "chơi game",
+                    "minecraft": "Minecraft",
+                    "minecraft_creations": "tác phẩm Minecraft",
+                    "minecraft_hd": "Minecraft HD",
+                    "minecraft_mods": "mod Minecraft",
+                    "minecraft_resourcepack": "gói tài nguyên Minecraft",
+                    "minecraft_version": "Minecraft {minecraft_version}",
+                    "mods": "mod"
+                },
+                "title": "Tìm và tải xuống các gói tài nguyên Minecraft"
+            },
+            "slug": {
+                "Metadata": {
+                    "not_found_description": "Gói tài nguyên này không tồn tại trên MCCreations",
+                    "not_found_title": "Không tìm thấy gói tài nguyên",
+                    "Tags": {
+                        "games": "trò chơi",
+                        "gaming": "chơi game",
+                        "minecraft": "Minecraft",
+                        "minecraft_creations": "tác phẩm Minecraft",
+                        "minecraft_hd": "Minecraft HD",
+                        "minecraft_mods": "mod Minecraft",
+                        "minecraft_resourcepack": "gói tài nguyên Minecraft",
+                        "minecraft_version": "Minecraft {minecraft_version}",
+                        "mods": "mod"
+                    },
+                    "title": "{title} {content_type} bởi {creator} cho Minecraft {minecraft_version}"
+                }
+            }
+        },
+        "Settings": {
+            "Account": {
+                "confirm_password": "Xác nhận mật khẩu",
+                "change_email": "Đổi email",
+                "change_handle": "Đổi tên định danh",
+                "change_password": "Đổi mật khẩu",
+                "change_username": "Đổi tên người dùng",
+                "delete_account": "Xóa tài khoản",
+                "delete_account_auth_error": "Lỗi xác thực. Vui lòng đăng nhập lại",
+                "delete_account_error": "Đã xảy ra lỗi khi xóa tài khoản của bạn. Vui lòng báo cáo vấn đề này bằng liên kết ở trên",
+                "delete_account_success": "Tài khoản đã được xóa thành công",
+                "delete_account_warning": "Bấm một lần nữa để xóa tài khoản của bạn. Hành động này là vĩnh viễn!",
+                "email": "Email",
+                "email_updated": "Email đã được cập nhật thành công thành {email}",
+                "error": "Đã xảy ra lỗi khi tải thiết đặt tài khoản của bạn. Vui lòng báo cáo vấn đề này bằng liên kết ở trên",
+                "handle": "Tên định danh",
+                "handle_updated": "Tên định danh đã được cập nhật thành công thành {handle}",
+                "loading": "Đang tải thiết đặt tài khoản...",
+                "new_email": "Email mới",
+                "new_handle": "Tên định danh mới",
+                "new_password": "Mật khẩu mới",
+                "new_username": "Tên người dùng mới",
+                "password": "Mật khẩu",
+                "password_updated": "Đã cập nhật mật khẩu thành công",
+                "passwords_not_match": "Mật khẩu không khớp",
+                "title": "Thiết đặt tài khoản",
+                "username": "Tên người dùng",
+                "username_updated": "Tên người dùng đã được cập nhật thành công thành {username}"
+            },
+            "account_menu_item": "Tài khoản",
+            "Notifications": {
+                "add_to_this_device": "Đăng ký nhận thông báo đẩy tại đây",
+                "comment": "Bình luận mới",
+                "dashboard_only": "Chỉ bảng tổng quan",
+                "email_daily": "Email hàng ngày",
+                "email_weekly": "Email hàng tuần",
+                "follow": "Bài viết đang theo dõi",
+                "install_ios_instructions": "Để sử dụng thông báo đẩy trên iOS, hãy chạm vào nút chia sẻ <icon></icon> và chọn \"Thêm vào màn hình chính\".",
+                "like": "Thông báo thích",
+                "none": "Không có",
+                "push_email_daily": "Thông báo đẩy & email hàng ngày",
+                "push_email_weekly": "Thông báo đẩy & email hàng tuần",
+                "push_only": "Chỉ thông báo đẩy",
+                "rating": "Đánh giá tác phẩm mới",
+                "reply": "Phản hồi mới",
+                "title": "Thiết đặt thông báo",
+                "translation": "Bản dịch tác phẩm mới"
+            },
+            "notifications_menu_item": "Thông báo",
+            "profile_menu_item": "Hồ sơ",
+            "title": "Thiết đặt"
+        },
+        "SignIn": {
+            "button": "Đăng nhập",
+            "email_invalid": "Email không phải là một địa chỉ email hợp lệ",
+            "email_placeholder": "steve@minecraft.net",
+            "email_required": "Yêu cầu email",
+            "email_title": "Đăng nhập bằng email",
+            "error": "Đã xảy ra lỗi. Vui lòng báo cáo vấn đề này bằng liên kết ở trên.",
+            "forgot_password": "Quên mật khẩu?",
+            "Metadata": {
+                "description": "Đăng nhập vào tài khoản của bạn trên MCCreations để tải lên các thế giới, gói dữ liệu, gói tài nguyên Minecraft của bạn và hơn thế nữa!",
+                "Keywords": {
+                    "download": "thế giới Minecraft miễn phí",
+                    "games": "trò chơi",
+                    "gaming": "chơi game",
+                    "maps": "thế giới",
+                    "minecraft": "Minecraft",
+                    "minecraft_creations": "tác phẩm Minecraft",
+                    "minecraft_games": "trò chơi Minecraft",
+                    "minecraft_map": "thế giới Minecraft",
+                    "minecraft_version": "Minecraft {minecraft_version}"
+                },
+                "title": "Đăng nhập"
+            },
+            "no_account": "Chưa có tài khoản?",
+            "password_invalid": "Mật khẩu không phải là một mật khẩu hợp lệ",
+            "password_required": "Yêu cầu mật khẩu",
+            "password_too_short": "Mật khẩu phải từ 10 ký tự trở lên",
+            "providers": "Đăng nhập bằng...",
+            "Providers": {
+                "discord": "Discord",
+                "google": "Google",
+                "github": "Github",
+                "microsoft": "Microsoft"
+            },
+            "Reset": {
+                "email": "Email",
+                "email_placeholder": "steve@minecraft.net",
+                "send_reset_email": "Gửi email đặt lại mật khẩu",
+                "title": "Đặt lại mật khẩu"
+            }
+        },
+        "SignUp": {
+            "already_have_account": "Đã có tài khoản?",
+            "button": "Đăng ký",
+            "email_invalid": "Email không phải là một địa chỉ email hợp lệ",
+            "email_placeholder": "Email",
+            "email_required": "Yêu cầu email",
+            "error": "Đã xảy ra lỗi khi tạo tài khoản của bạn. Vui lòng báo cáo vấn đề này bằng liên kết ở trên.",
+            "forgot_password": "Quên mật khẩu?",
+            "Metadata": {
+                "description": "Đăng ký MCCreations để tải lên các thế giới, gói dữ liệu, gói tài nguyên Minecraft của bạn và hơn thế nữa!",
+                "Keywords": {
+                    "download": "thế giới Minecraft miễn phí",
+                    "games": "trò chơi",
+                    "gaming": "chơi game",
+                    "maps": "thế giới",
+                    "minecraft": "Minecraft",
+                    "minecraft_creations": "tác phẩm Minecraft",
+                    "minecraft_games": "trò chơi Minecraft",
+                    "minecraft_map": "thế giới Minecraft",
+                    "minecraft_version": "Minecraft {minecraft_version}"
+                },
+                "title": "Đăng ký"
+            },
+            "password_no_number": "Mật khẩu phải bao gồm ít nhất một chữ số",
+            "password_required": "Yêu cầu mật khẩu",
+            "password_too_short": "Mật khẩu phải từ 10 ký tự trở lên",
+            "providers": "Đăng ký bằng...",
+            "Providers": {
+                "discord": "Discord",
+                "google": "Google",
+                "github": "Github",
+                "microsoft": "Microsoft"
+            },
+            "title": "Đăng ký",
+            "username_invalid_characters": "Tên người dùng chỉ có thể bao gồm chữ cái, số và _",
+            "username_placeholder": "Tên người dùng",
+            "username_required": "Yêu cầu tên người dùng",
+            "username_too_short": "Tên người dùng phải có ít nhất 3 ký tự"
+        },
+        "Translate": {
+            "AddLanguage": {
+                "add": "Thêm",
+                "language_description": "Đây phải là <link>mã ngôn ngữ ISO 639</link> theo sau bởi một <link2>mã vùng ISO 3166-1</link2>. Nếu bạn không tìm thấy ngôn ngữ của mình, hãy tự tạo ra một mã! Nó không nhất thiết phải hoàn toàn chính xác.",
+                "language_placeholder": "vi-VN",
+                "title": "Thêm ngôn ngữ"
+            },
+            "help": "<link>Để được giúp đỡ, hãy nhấn vào đây</link>",
+            "lang": {
+                "approve": "Phê duyệt",
+                "approved": "Ngôn ngữ đã được phê duyệt",
+                "back": "Quay lại",
+                "cancel": "Hủy",
+                "code": "Mã",
+                "english": "Tiếng Anh",
+                "key": "Khóa",
+                "save": "Lưu",
+                "saved": "Đã lưu ngôn ngữ thành công",
+                "translation": "Bản dịch",
+                "visual": "Trực quan"
+            },
+            "language": "Ngôn ngữ",
+            "language_missing": "Ngôn ngữ của bạn bị thiếu ư? Nhấn vào đây để thêm.",
+            "Metadata": {
+                "description": "Giúp dịch MCCreations sang ngôn ngữ của bạn và giúp kết nối cộng đồng Minecraft trên toàn cầu lại với nhau!",
+                "Keywords": {
+                    "download": "thế giới Minecraft miễn phí",
+                    "games": "trò chơi",
+                    "gaming": "chơi game",
+                    "maps": "thế giới",
+                    "minecraft": "Minecraft",
+                    "minecraft_creations": "tác phẩm Minecraft",
+                    "minecraft_games": "trò chơi Minecraft",
+                    "minecraft_map": "thế giới Minecraft",
+                    "minecraft_version": "Minecraft {minecraft_version}"
+                },
+                "title": "Dịch"
+            },
+            "title": "Dịch"
+        }
+    },
+    "brand": "MCCreations",
+    "comment": "{count, plural, =0 {Bình luận} =1 {Bình luận} other {Bình luận}}",
+    "creator": "{count, plural, =0 {Nhà sáng tạo} =1 {Nhà sáng tạo} other {Nhà sáng tạo}}",
+    "datapack": "{count, plural, =0 {Gói dữ liệu} =1 {Gói dữ liệu} other {Gói dữ liệu}}",
+    "download": "Tải xuống",
+    "error": "Lỗi",
+    "events": "Sự kiện",
+    "language_name": "Tiếng Việt",
+    "map": "{count, plural, =0 {Thế giới} =1 {Thế giới} other {Thế giới}}",
+    "notification": "{count, plural, =0 {Thông báo} =1 {Thông báo} other {Thông báo}}",
+    "resourcepack": "{count, plural, =0 {Gói tài nguyên} =1 {Gói tài nguyên} other {Gói tài nguyên}}",
+    "updated_at": "2026-05-11T08:20:39.268Z"
+}
