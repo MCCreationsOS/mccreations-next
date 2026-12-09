@@ -84,5 +84,5 @@ const KLIPY_IMG = /<img\b[^>]*\bsrc="https?:\/\/(?:[\w-]+\.)*klipy\.com\/[^"]*"[
 
 // Some trickery to watermark KLIPY GIFs
 export function watermarkKlipyGifs(html: string) {
-    return html.replace(KLIPY_IMG, (img) => `<span class="klipy-gif">${img}</span>`)
+    return html?.replace(KLIPY_IMG, (img) => `<span class="klipy-gif">${img}</span>`)
 }
